@@ -1,5 +1,6 @@
 import {mkdir,writeFile} from 'node:fs/promises';
 import {WORLDS} from '../src/worlds.mjs';
+import {buildTitanic,orbitCamera,TITANIC_INTERIORS} from '../src/titanic.mjs';
 import {validateWorld,buildScene,initialPlayer} from '../src/world.mjs';
 import {renderScene} from '../src/projection.mjs';
 import {exportSVG} from '../src/export.mjs';
@@ -14,3 +15,16 @@ for(const specification of WORLDS){
   await writeFile(new URL(slug+'.svg',folder),result.svg);
   console.log(world.name+': '+result.segments+' paths, '+result.lengthMm.toFixed(1)+' mm pen-down travel');
 }
+
+// Fixed aspect and viewing parameters make the Titanic samples deterministic.
+const ship=buildTitanic();
+for(const [name,azimuth,elevation,distance] of [
+  ['bow',65,15,300],['broadside',90,5,300],['stern',130,15,300],['above',85,65,325]
+]){
+  const lines=renderScene(ship,orbitCamera({azimuth,elevation,distance}),{fov:44,aspect:1.6,far:1500});
+  const result=exportSVG(lines,{paper:'A4',orientation:'landscape',margin:8,aspect:1.6,penWidth:.36});
+  await writeFile(new URL('titanic-'+name+'.svg',folder),result.svg);
+  console.log('Titanic '+name+': '+result.segments+' paths, '+result.lengthMm.toFixed(1)+' mm pen-down travel');
+}
+for(const [i,world] of TITANIC_INTERIORS.entries())
+  await writeFile(new URL('titanic-deck-'+['a','d'][i]+'.json',folder),JSON.stringify(world,null,2)+'\n');

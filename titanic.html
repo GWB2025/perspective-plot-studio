@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Explore a schematic 3D model of RMS Titanic and produce physical-size perspective pen plots.">
+<title>Titanic World · Perspective Plot Studio</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./titanic.css">
+<script type="module" src="./src/titanic-app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div><div><h1>Titanic World</h1><p>Perspective Plot Studio · Demonstration</p></div></div>
+  <div class="top-actions"><a class="studio-link" href="./index.html">Back to Studio</a><span class="version">v0.2.0</span></div>
+</header>
+<main>
+  <section class="ship-intro">
+    <div><h2>RMS Titanic</h2><p>Explore the ship's exterior in perspective, or step inside two schematic deck sections.</p></div>
+    <div class="ship-dimensions"><span><strong>269.06 m</strong>Length overall</span><span><strong>28.19 m</strong>Beam</span><span><strong>53.34 m</strong>Keel to funnel top</span></div>
+  </section>
+  <div class="workspace">
+    <section class="view-card">
+      <div class="view-header"><h2>Exterior perspective</h2><span id="view-mode">Hidden line</span></div>
+      <div id="view-wrap"><canvas id="view" tabindex="0" aria-label="Titanic exterior perspective. Drag to orbit or use the arrow keys."></canvas></div>
+      <div class="view-caption"><span>Drag to orbit · Scroll to zoom · Arrow keys to rotate</span><span id="render-time"></span></div>
+      <div class="telemetry">
+        <div><span>Azimuth</span><strong id="azimuth-stat">—</strong></div>
+        <div><span>Elevation</span><strong id="elevation-stat">—</strong></div>
+        <div><span>Camera distance</span><strong id="distance-stat">—</strong></div>
+        <div><span>Visible segments</span><strong id="segments">—</strong></div>
+      </div>
+    </section>
+    <aside class="side">
+      <section class="panel">
+        <div class="section-head"><h2>Camera</h2><button id="reset" class="small">Reset</button></div>
+        <div class="preset-grid" aria-label="Viewpoints">
+          <button data-preset="bow" aria-pressed="true">Bow quarter</button><button data-preset="broadside" aria-pressed="false">Broadside</button>
+          <button data-preset="stern" aria-pressed="false">Stern quarter</button><button data-preset="above" aria-pressed="false">High view</button>
+        </div>
+        <div class="camera-controls">
+          <label class="field slider-field">Azimuth <output id="azimuth-value"></output><input id="azimuth" type="range" min="-180" max="180" value="65" step="1"></label>
+          <label class="field slider-field">Elevation <output id="elevation-value"></output><input id="elevation" type="range" min="3" max="80" value="15" step="1"></label>
+          <label class="field slider-field">Distance <output id="distance-value"></output><input id="distance" type="range" min="180" max="700" value="300" step="5"></label>
+          <label class="field slider-field">Vertical field of view <output id="fov-value"></output><input id="fov" type="range" min="26" max="75" value="44" step="1"></label>
+          <label class="field">Rendering<select id="mode"><option value="hidden">Hidden line</option><option value="wireframe">Wireframe</option></select></label>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="section-head"><h2>Go inside</h2></div>
+        <div class="deck-links">
+          <a href="./index.html?world=titanic-a"><strong>A Deck</strong><span>Promenade, cabins and lounge</span><span aria-hidden="true">→</span></a>
+          <a href="./index.html?world=titanic-d"><strong>D Deck</strong><span>Reception, cabins and dining area</span><span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hint">Separate partial interiors; not connected to the exterior by stairs.</p>
+      </section>
+    </aside>
+  </div>
+  <section class="export-panel">
+    <div class="export-title"><h2>Pen plot export</h2><p>Export the current view at actual physical size.</p></div>
+    <div class="export-controls">
+      <label class="field">Paper<select id="paper"><option selected>A4</option><option>A5</option><option>A6</option><option>Postcard</option></select></label>
+      <label class="field">Orientation<select id="orientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
+      <label class="field">Margin (mm)<input id="margin" type="number" min="0" max="30" value="8" step="1"></label>
+      <label class="field">Pen nib<select id="nib"><option value=".36">EF · 0.36 mm</option><option value=".46">F · 0.46 mm</option><option value=".56">M · 0.56 mm</option><option value=".675">B · 0.675 mm</option></select></label>
+    </div>
+    <div class="export-right"><div id="export-stats" role="status">—</div><button id="export" class="primary">Export SVG</button></div>
+  </section>
+  <div class="model-note"><strong>About the model:</strong> an original, illustrative reconstruction based on published principal dimensions. Hull form, fittings and interiors are approximate, not historic deck plans or a naval architecture model. <a href="https://titanicinternationalsociety.org/wp-content/uploads/2020/02/titanic-fact-sheet.pdf" target="_blank" rel="noopener">Dimension source</a>.</div>
+  <footer><a href="https://github.com/GWB2025/perspective-plot-studio">Source &amp; documentation</a><span>No external 3D assets required.</span></footer>
+</main>
+</body>
+</html>

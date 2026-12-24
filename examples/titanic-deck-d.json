@@ -1,0 +1,37 @@
+{
+  "name": "Titanic · D Deck reception (schematic)",
+  "cellSize": 2,
+  "zones": {
+    "A": {
+      "floor": 0,
+      "ceiling": 3
+    },
+    "B": {
+      "floor": 0,
+      "ceiling": 2.55
+    },
+    "C": {
+      "floor": 0,
+      "ceiling": 4.1
+    }
+  },
+  "rows": [
+    "#################",
+    "#BBBB#AAAAA#BBBB#",
+    "#BBBB#AAAAA#BBBB#",
+    "#BBBBAAAAAAABBBB#",
+    "######AAAAA######",
+    "#CCCCCAAAAACCCCC#",
+    "#CCCCCAAAAACCCCC#",
+    "#CCCCCAAAAACCCCC#",
+    "#AAAAAAAAAAAAAAA#",
+    "#BBBB#AAAAA#BBBB#",
+    "#BBBB#AAAAA#BBBB#",
+    "#################"
+  ],
+  "start": {
+    "x": 17,
+    "z": 3,
+    "yaw": 0
+  }
+}

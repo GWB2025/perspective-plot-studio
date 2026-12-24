@@ -1,0 +1,37 @@
+{
+  "name": "Titanic · A Deck promenade (schematic)",
+  "cellSize": 2.5,
+  "zones": {
+    "A": {
+      "floor": 0,
+      "ceiling": 3.2
+    },
+    "B": {
+      "floor": 0,
+      "ceiling": 2.6
+    },
+    "C": {
+      "floor": 0,
+      "ceiling": 4.2
+    }
+  },
+  "rows": [
+    "###################",
+    "#AAAAAAAAAAAAAAAAA#",
+    "#A###A###A###A###A#",
+    "#ABBBABBBACCCABBBA#",
+    "#ABBBABBBACCCABBBA#",
+    "#A###A###ACCCA###A#",
+    "#AAAAAAAAACCCAAAAA#",
+    "#A###A###A###A###A#",
+    "#ABBBABBBABBBAABBA#",
+    "#ABBBABBBABBBAABBA#",
+    "#AAAAAAAAAAAAAAAAA#",
+    "###################"
+  ],
+  "start": {
+    "x": 3.75,
+    "z": 3.75,
+    "yaw": 90
+  }
+}

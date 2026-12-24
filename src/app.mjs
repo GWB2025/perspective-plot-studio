@@ -1,10 +1,11 @@
 import {WORLDS} from './worlds.mjs';
+import {TITANIC_INTERIORS} from './titanic.mjs';
 import {validateWorld,buildScene,initialPlayer,movePlayer,cell} from './world.mjs';
 import {renderScene} from './projection.mjs';
 import {exportSVG} from './export.mjs';
 const $=id=>document.getElementById(id);
 const view=$('view'),map=$('map'),ctx=view.getContext('2d'),mc=map.getContext('2d');
-const options=WORLDS.map(w=>structuredClone(w));
+const options=[...WORLDS,...TITANIC_INTERIORS].map(w=>structuredClone(w));
 const palette=['#dbe9de','#e7dfcc','#d8e1eb','#ead8d1','#e5deed','#dce9d7'];
 let world,scene,player,segments=[],trail=[],dirty=true,viewAspect=1.6,drag=null,worldIndex=0,noticeTimer;
 const hold=new Map(),keys=new Set();
@@ -33,7 +34,8 @@ function setWorld(index){
   const keys=Object.keys(world.zones).sort();
   $('zone-key').replaceChildren(...keys.map((key,i)=>{
     const el=document.createElement('span'),swatch=document.createElement('i');
-    swatch.style.background=palette[i%palette.length];el.append(swatch,document.createTextNode(key+' · '+world.zones[key].floor.toFixed(2)+' m'));
+    swatch.style.background=palette[i%palette.length];const titanicLabels=world.name===TITANIC_INTERIORS[0].name?{A:'Promenade / passage',B:'Cabins',C:'Lounge'}:world.name===TITANIC_INTERIORS[1].name?{A:'Reception / passage',B:'Cabins',C:'Dining area'}:null;
+    el.append(swatch,document.createTextNode(titanicLabels?.[key]??(key+' · '+world.zones[key].floor.toFixed(2)+' m')));
     return el;
   }));
 }
@@ -194,4 +196,7 @@ $('import').addEventListener('change',async e=>{
 });
 new ResizeObserver(()=>dirty=true).observe($('view-wrap'));
 window.addEventListener('resize',()=>dirty=true);
-setWorld(0);requestAnimationFrame(frame);
+const requested=new URLSearchParams(location.search).get('world');
+const initial=requested==='titanic-a'?WORLDS.length:requested==='titanic-d'?WORLDS.length+1:0;
+setWorld(initial);requestAnimationFrame(frame);
+

@@ -2,7 +2,7 @@
 
 A small, dependency-free browser application for walking through original
 architectural worlds and turning the current perspective into pen-plotter
-drawings. Version 0.1.0.
+drawings. Version 0.2.0.
 
 ## Run
 
@@ -19,6 +19,35 @@ Open http://localhost:8000/ in your browser. Modern Safari, Chrome or Firefox
 supports the required ES modules and Canvas APIs. Do not open index.html directly
 from Finder: the browser may block local module imports. No npm install is
 required for the application.
+
+## Titanic World (v0.2)
+ 
+Open **Titanic World** from the Studio header, or visit [the demonstration](https://gwb2025.github.io/perspective-plot-studio/titanic.html) when Pages is deployed. The exterior is an original procedural 3D mesh in metres, with hull stations, stepped superstructure, four raked funnels, masts, lifeboats and aperture linework. Main dimensions are based on the [Titanic International Society's fact sheet](https://titanicinternationalsociety.org/wp-content/uploads/2020/02/titanic-fact-sheet.pdf): overall length 882 ft 9 in (269.06 m), beam 92 ft 6 in (28.194 m), keel to funnel top 175 ft (53.34 m).
+
+- Drag the exterior to orbit, scroll to change distance, use the keyboard arrows
+  when the canvas is focused, or use the sliders (including on an iPad).
+- Select bow quarter, broadside, stern quarter or high view. These are perspective
+  viewpoints, not orthographic engineering drawings.
+- Toggle hidden-line and wireframe modes and export the current viewpoint at
+  physical page size. A4 landscape with a 0.36 mm nib is recommended initially.
+- Walk inside two **schematic partial deck sections** via the Go inside links:
+  A Deck promenade/cabins/lounge; D Deck reception/cabins/dining area. They are
+  also available in the main Studio environment menu. Their collision-aware
+  plans reuse the established rectangular world format and can be saved/imported
+  as JSON. Each interior is a separate model; there are no actual stair
+  connections or automatic transitions between interior and exterior.
+- Ready-to-plot [bow](examples/titanic-bow.svg), [broadside](examples/titanic-broadside.svg),
+  [stern](examples/titanic-stern.svg), and [high view](examples/titanic-above.svg)
+  A4 samples are provided, plus [A Deck](examples/titanic-deck-a.json) and
+  [D Deck](examples/titanic-deck-d.json) JSON.
+
+**Accuracy and provenance:** This is a schematic software demonstration, not
+a historically accurate digital twin. The hull stations, deck levels, fittings,
+and room layout were authored specifically for this project and are illustrative;
+no third-party meshes, game geometry, textures or archival deck drawings are
+distributed. The partial interiors do not share a global coordinate frame
+with the exterior yet. Detailed historical research, general 3D model import,
+orthographic/section views and inter-deck navigation remain future work.
 
 ## Walk and plot
 
@@ -77,6 +106,11 @@ A Rust/WASM core remains an option if profiling identifies a need.
   removal and pen-down distance.
 - `src/worlds.mjs`: original test environments.
 - `src/app.mjs`: browser interaction, rendering, navigation and downloads.
+- `src/titanic.mjs`: general triangle-based mesh builder, procedural Titanic exterior,
+  constrained orbit camera and two validated interior definitions.
+- `src/titanic-app.mjs`: exterior controls, canvas rendering and physical SVG export.
+- `tests/titanic.test.mjs`: test-first hull dimensions, triangulation, camera aim,
+  clipping, occlusion, SVG output and interior coverage/collision.
 
 Camera coordinates are transformed with yaw and pitch; a camera-space point
 (X,Y,Z) projects as (fx X/Z, fy Y/Z), with Z positive and the focal scale
@@ -96,16 +130,17 @@ npm test
 npm run example
 ```
 
-29 unit/integration tests currently cover the mathematical components,
-two complete environments, a range of headings and pitches, navigation,
-and physical SVG exports. The example command regenerates both JSON and SVG
+39 unit/integration tests currently cover the mathematical components,
+two original environments, Titanic exterior and both partial decks, a range of headings and pitches, navigation,
+and physical SVG exports. The example command regenerates the JSON and SVG
 files deterministically. GitHub Actions runs the regression suite.
 
 ## Scope and next steps
 
-This is a first prototype, not a full 3D game engine. The geometry is
+This is a first prototype, not a full 3D game engine. Original walkable interior geometry is
 rectilinear 2.5D (one floor and ceiling per cell; no stacked rooms, curved
-walls, arbitrary oblique walls or textures). There is no direct USB plotter
+walls, arbitrary oblique walls or textures). The exterior uses unrestricted
+triangles and explicit feature edges, but is not a walkable 3D mesh. There is no direct USB plotter
 control; SVG Plotter TA4 performs hardware communication. Browser responsiveness
 and physical plotting should be validated on the target Mac/iPad and T-A4.
 Next steps might include a visual plan editor, saved camera views, oblique walls,
