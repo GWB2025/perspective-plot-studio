@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Explore original architectural worlds and export perspective line drawings for a pen plotter.">
+  <title>Perspective Plot Studio</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div><div><h1>Perspective Plot Studio</h1><p>Architectural exploration &amp; pen plotting</p></div></div>
+  <div class="top-actions"><label class="import">Import world JSON<input id="import" type="file" accept=".json,application/json"></label><button id="save-world" type="button" class="secondary">Save world</button><span class="version">v0.1.0</span></div>
+</header>
+<main>
+  <div class="toolbar">
+    <label class="field">Environment<select id="world"></select></label>
+    <label class="field">Rendering<select id="mode"><option value="hidden">Hidden line</option><option value="wireframe">Wireframe</option></select></label>
+    <label class="field slider-field">Vertical field of view <output id="fov-value">58°</output><input id="fov" type="range" min="38" max="85" step="1" value="58"></label>
+    <button id="reset" class="secondary">Reset viewpoint</button>
+  </div>
+  <div id="alert" role="status" class="message" hidden></div>
+  <section class="workspace">
+    <div class="view-card">
+      <div class="view-header"><h2 id="scene-name">North Gallery</h2><span id="view-mode">Hidden line</span></div>
+      <div id="view-wrap">
+        <canvas id="view" tabindex="0" aria-label="First-person perspective view. Use W A S D and arrow keys to navigate. Drag to look."></canvas>
+      </div>
+      <div class="view-caption"><span>Drag to look around</span><span id="render-time">—</span></div>
+      <div class="telemetry"><div><span>Position X / Z</span><strong id="position">—</strong></div><div><span>Heading</span><strong id="heading">—</strong></div><div><span>Floor level</span><strong id="floor">—</strong></div><div><span>Visible segments</span><strong id="segments">—</strong></div></div>
+    </div>
+    <aside class="side">
+      <section class="panel map-panel">
+        <div class="section-head"><h2>Floor plan</h2><label class="compact"><input type="checkbox" id="trail" checked> Trail</label></div>
+        <canvas id="map" aria-label="Overhead map with observer marker, heading and viewing cone"></canvas>
+        <div id="zone-key" class="legend"></div>
+      </section>
+      <section class="panel navigation">
+        <div class="section-head"><h2>Navigation</h2><label class="compact">Speed <select id="speed"><option value="1">Slow</option><option value="2.1" selected>Walk</option><option value="3.5">Fast</option></select></label></div>
+        <div class="keys" aria-label="Hold buttons to navigate">
+          <button data-hold="turnLeft" title="Turn left (left arrow)" aria-label="Turn left">↶</button>
+          <button data-hold="forward" title="Move forward (W or up arrow)" aria-label="Move forward">↑</button>
+          <button data-hold="turnRight" title="Turn right (right arrow)" aria-label="Turn right">↷</button>
+          <button data-hold="left" title="Strafe left (A)" aria-label="Strafe left">←</button>
+          <button data-hold="back" title="Move backward (S or down arrow)" aria-label="Move backward">↓</button>
+          <button data-hold="right" title="Strafe right (D)" aria-label="Strafe right">→</button>
+        </div>
+        <div class="look"><button data-hold="lookUp" aria-label="Look up">Look up</button><button id="level">Level</button><button data-hold="lookDown" aria-label="Look down">Look down</button></div>
+        <p class="hint">W A S D to move · arrow keys to turn · drag to look. Hold the controls on a touch screen.</p>
+      </section>
+    </aside>
+  </section>
+  <section class="export-panel">
+    <div class="export-title"><h2>Pen plot export</h2><p>Exports the current view as vector paths at actual size.</p></div>
+    <div class="export-controls">
+      <label class="field">Paper<select id="paper"><option>A6</option><option>A5</option><option>A4</option><option>Postcard</option></select></label>
+      <label class="field">Orientation<select id="orientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
+      <label class="field">Margin (mm)<input id="margin" type="number" min="0" max="30" value="5" step="1"></label>
+      <label class="field">Pen nib<select id="nib"><option value=".36">EF · 0.36 mm</option><option value=".46">F · 0.46 mm</option><option value=".56">M · 0.56 mm</option><option value=".675">B · 0.675 mm</option></select></label>
+    </div>
+    <div class="export-right"><div id="export-stats">—</div><button id="export" class="primary"><span aria-hidden="true">↓</span> Export SVG</button></div>
+  </section>
+  <footer><a href="https://github.com/GWB2025/perspective-plot-studio" target="_blank" rel="noopener">Source &amp; documentation</a><span>Original worlds · no textures or game assets</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "North Gallery",
+  "cellSize": 2.4,
+  "zones": {
+    "A": {
+      "floor": 0,
+      "ceiling": 2.8
+    },
+    "B": {
+      "floor": 0.15,
+      "ceiling": 4.4
+    },
+    "C": {
+      "floor": 0.15,
+      "ceiling": 2.65
+    },
+    "D": {
+      "floor": 0.3,
+      "ceiling": 3.5
+    }
+  },
+  "rows": [
+    "#############",
+    "#AAAA#BBBBBB#",
+    "#AAAA#BBBBBB#",
+    "#AAAABBBBBBB#",
+    "###A####B####",
+    "#CCCCCCCBCCC#",
+    "#CCC#CCCBCCC#",
+    "#CCC#CCCBCCC#",
+    "#DDDDDDDBDDD#",
+    "#DDDDDDDDDDD#",
+    "#############"
+  ],
+  "start": {
+    "x": 8.4,
+    "z": 8.4,
+    "yaw": 90
+  }
+}
