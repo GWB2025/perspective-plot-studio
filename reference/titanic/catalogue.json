@@ -1,0 +1,216 @@
+{
+  "catalogueVersion": 1,
+  "checked": "2026-12-29",
+  "sources": [
+    {
+      "id": "SB1911",
+      "title": "The Shipbuilder, June 1911, Olympic and Titanic special number",
+      "date": "1911-06",
+      "source": "https://archive.org/details/the_shipbuilder_special_numbers_images_201909",
+      "download": "https://archive.org/download/the_shipbuilder_special_numbers_images_201909/the_shipbuilder_special_numbers.pdf",
+      "file": "shipbuilder.pdf",
+      "sha256": "522bb57f8ce8348f01069da95e6c8d7ffb2a95b4d2f7de15b24e6d216dcea518",
+      "status": "acquired",
+      "rights": "Public Domain Mark 1.0 (archive item declaration)",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "publicGeometry": true,
+      "historicalScope": "Shared Olympic/Titanic design, not April 1912 as fitted",
+      "sheets": [
+        {
+          "id": "III",
+          "pdfPage": 317,
+          "coverage": [
+            "profile",
+            "Boat",
+            "A"
+          ]
+        },
+        {
+          "id": "IV",
+          "pdfPage": 319,
+          "coverage": [
+            "B",
+            "C",
+            "D",
+            "E",
+            "poop",
+            "forecastle"
+          ]
+        },
+        {
+          "id": "V",
+          "pdfPage": 321,
+          "coverage": [
+            "F",
+            "G",
+            "Orlop",
+            "Lower Orlop",
+            "Tank top"
+          ]
+        },
+        {
+          "id": "VI",
+          "pdfPage": 323,
+          "coverage": [
+            "boiler rooms"
+          ]
+        },
+        {
+          "id": "VII",
+          "pdfPage": 325,
+          "coverage": [
+            "engine-room elevation",
+            "deck levels"
+          ]
+        },
+        {
+          "id": "VIII",
+          "pdfPage": 327,
+          "coverage": [
+            "engine-room plan"
+          ]
+        }
+      ],
+      "credit": "The Shipbuilder Press / Gilbert-Wood Press, 1911; digitised copy from the collection of João Gonçalves, via Internet Archive."
+    },
+    {
+      "id": "ENG1911",
+      "title": "Olympic and Titanic side plan, Engineering vol. 91, 26 May 1911",
+      "date": "1911-05-26",
+      "source": "https://commons.wikimedia.org/wiki/File:Olympic_and_Titanic_Side_Plan_1911.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Olympic_and_Titanic_Side_Plan_1911.png",
+      "file": "side-plan.png",
+      "sha256": "6832b40e44b113260f68c8104e9500c7fc26a2b7a4100a2da874625b3a6e7dac",
+      "status": "acquired",
+      "rights": "Public domain (anonymous 1911 publication; Commons declaration)",
+      "publicGeometry": true,
+      "historicalScope": "Contemporary shared design; not proof of final fit",
+      "credit": "Unknown draughtsman, Engineering vol. 91 (1911); Commons uploader Prioryman."
+    },
+    {
+      "id": "A-NINGYOU",
+      "title": "Titanic A-Deck plain",
+      "source": "https://commons.wikimedia.org/wiki/File:Titanic_A-Deck_plain.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/d/db/Titanic_A-Deck_plain.png",
+      "file": "a-deck.png",
+      "sha256": "ed84c06f184b47c29361f1c0b4b104c9a6476da132ae4c095ca9f819744df077",
+      "status": "acquired",
+      "rights": "CC BY-SA 2.5; separate share-alike data required if adapted",
+      "rightsUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "publicGeometry": false,
+      "historicalScope": "Modern cleaned version from a copy of original drawings; revision not independently identified",
+      "credit": "Ningyou, via Wikimedia Commons; original PNG unmodified."
+    },
+    {
+      "id": "SWISS",
+      "title": "Swiss Titanic Society historical construction plan PDFs (A–H)",
+      "source": "https://titanicverein.ch/titanic/bauplane-olympic-titanic/",
+      "status": "acquired-reference-only",
+      "rights": "Underlying drawings historical; rights in hosted PDF editions not verified",
+      "publicGeometry": false,
+      "historicalScope": "Mixed contemporary plans, not all final alterations",
+      "files": [
+        {
+          "deck": "A",
+          "file": "swiss/a.pdf",
+          "download": "https://titanicverein.ch/wp-content/uploads/2012/12/planadeck.pdf",
+          "sha256": "7ed573a934b35e1031b169cf9514c1d024161ecec3fc121cfacafa826ee28e9d"
+        },
+        {
+          "deck": "B",
+          "file": "swiss/b.pdf",
+          "download": "https://titanicverein.ch/wp-content/uploads/2012/12/planbdeck.pdf",
+          "sha256": "b6da48b0990ad4bb18eed522bd123670aafd70dca9a611e1ac922aceec553e8b"
+        },
+        {
+          "deck": "C",
+          "file": "swiss/c.pdf",
+          "download": "https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf",
+          "sha256": "d2dde1c304ec6d3dd6ff2525a24ab52ade187d75168f529a0c6dc7f3fb062be4"
+        },
+        {
+          "deck": "D",
+          "file": "swiss/d.pdf",
+          "download": "https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf",
+          "sha256": "a615d8b4fc35b9279b3f6428b7aa0f28e2c182937ad87ac90839128edea31849"
+        },
+        {
+          "deck": "E",
+          "file": "swiss/e.pdf",
+          "download": "https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf",
+          "sha256": "d97c4e95436100f44b0af0e9c3d618dac47c0297f50ed910b95090f57a3713bd"
+        },
+        {
+          "deck": "F",
+          "file": "swiss/f.pdf",
+          "download": "https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf",
+          "sha256": "c3db12904214b0e13effa692117065cb8cbce8159cb1009990822824d1546185"
+        },
+        {
+          "deck": "G",
+          "file": "swiss/g.pdf",
+          "download": "https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf",
+          "sha256": "9db54daf0314ba50a0cf9aa5be4de128bd50fdc140426333b89931405edbface"
+        },
+        {
+          "deck": "H",
+          "file": "swiss/h.pdf",
+          "download": "https://titanicverein.ch/wp-content/uploads/2012/12/planhdeck.pdf",
+          "sha256": "18e7200d0135152479462c1ce0811e8d59e77b6d3693ba3d69bec55be7701e9c"
+        }
+      ]
+    },
+    {
+      "id": "NMNI",
+      "title": "Harland & Wolff digitised ship plan catalogue",
+      "source": "https://www.nationalmuseumsni.org/collections/hw-archive",
+      "download": "https://cms.nationalmuseumsni.org/sites/default/files/2022-09/Digitised-Olympic-and-Titanic-Ship-Plans.pdf",
+      "file": "nmni-catalogue.pdf",
+      "sha256": "34aa9f87e332f6aea73ff35b7059102c4b7d00152a78b881ff896a8420f14bf5",
+      "status": "catalogue-acquired-plans-requested",
+      "rights": "Archive permission and fees to be confirmed",
+      "publicGeometry": false,
+      "historicalScope": "Yard 401 Titanic-specific revisions sought; catalogue includes Olympic and shared plans",
+      "candidateCatalogueNumbers": [
+        "HOYFM.2010.73.192"
+      ],
+      "licensing": "https://www.nationalmuseumsni.org/print-sales-licensing"
+    },
+    {
+      "id": "NARA",
+      "title": "Titanic general arrangement, US National Archives via Titanic Archive Project",
+      "source": "https://www.titanicarchiveproject.com/photo-gallery/end-of-an-era",
+      "status": "identified-not-acquired",
+      "rights": "Site declares public domain; originating catalogue ID and original resolution not verified",
+      "publicGeometry": false,
+      "historicalScope": "Boat–C, starboard profile; revision unresolved"
+    },
+    {
+      "id": "RMG1912",
+      "title": "First Class accommodation plan (20 March 1912)",
+      "source": "https://www.rmg.co.uk/collections/archive/rmgc-object-484148",
+      "status": "identified-not-acquired",
+      "rights": "Reuse terms to be checked",
+      "publicGeometry": false,
+      "historicalScope": "Titanic-specific; late 1912 plan; LMQ/1/14/23"
+    },
+    {
+      "id": "BEVERIDGE",
+      "title": "Bruce Beveridge Titanic deck plans",
+      "source": "https://www.encyclopedia-titanica.org/store/product/titanic-deckplans/",
+      "status": "identified-not-acquired",
+      "rights": "Personal use only without further permission",
+      "publicGeometry": false,
+      "historicalScope": "Modern reconstruction"
+    },
+    {
+      "id": "READ",
+      "title": "Bob Read Titanic CAD plans",
+      "source": "https://titanic-cad-plans.website/titanic-plans/",
+      "status": "identified-not-acquired",
+      "rights": "CC BY-NC-ND 4.0, no public adaptations under this licence",
+      "publicGeometry": false,
+      "historicalScope": "Modern reconstruction"
+    }
+  ]
+}
