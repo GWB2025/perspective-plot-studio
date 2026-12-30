@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Explore a schematic 3D model of RMS Titanic and produce physical-size perspective pen plots.">
+<meta name="description" content="Explore a schematic Titanic exterior and preliminary historical deck survey, and export perspective pen plots.">
 <title>Titanic World · Perspective Plot Studio</title>
-<link rel="stylesheet" href="./style.css?v=0.2.0">
-<link rel="stylesheet" href="./titanic.css">
-<script type="module" src="./src/titanic-app.mjs?v=0.2.0"></script>
+<link rel="stylesheet" href="./style.css?v=0.3.0">
+<link rel="stylesheet" href="./titanic.css?v=0.3.0">
+<script type="module" src="./src/titanic-app.mjs?v=0.3.0"></script>
 </head>
 <body>
 <header>
   <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div><div><h1>Titanic World</h1><p>Perspective Plot Studio · Demonstration</p></div></div>
-  <div class="top-actions"><a class="studio-link" href="./index.html">Back to Studio</a><span class="version">v0.2.0</span></div>
+  <div class="top-actions"><a class="studio-link" href="./index.html">Back to Studio</a><span class="version">v0.3.0</span></div>
 </header>
 <main>
   <section class="ship-intro">
-    <div><h2>RMS Titanic</h2><p>Explore the ship's exterior in perspective, or step inside two schematic deck sections.</p></div>
+    <div><h2>RMS Titanic</h2><p>Explore the exterior, examine the 1911 historical deck survey, or step inside two schematic deck sections.</p></div>
     <div class="ship-dimensions"><span><strong>269.06 m</strong>Length overall</span><span><strong>28.19 m</strong>Beam</span><span><strong>53.34 m</strong>Keel to funnel top</span></div>
   </section>
   <div class="workspace">
     <section class="view-card">
-      <div class="view-header"><h2>Exterior perspective</h2><span id="view-mode">Hidden line</span></div>
-      <div id="view-wrap"><canvas id="view" tabindex="0" aria-label="Titanic exterior perspective. Drag to orbit or use the arrow keys."></canvas></div>
+      <div class="view-header"><h2 id="view-title">Exterior perspective</h2><span id="view-mode">Hidden line</span></div>
+      <div id="view-wrap"><canvas id="view" tabindex="0" aria-label="Titanic perspective. Drag to orbit or use the arrow keys."></canvas></div>
       <div class="view-caption"><span>Drag to orbit · Scroll to zoom · Arrow keys to rotate</span><span id="render-time"></span></div>
       <div class="telemetry">
         <div><span>Azimuth</span><strong id="azimuth-stat">—</strong></div>
@@ -32,6 +32,15 @@
       </div>
     </section>
     <aside class="side">
+      <section class="panel">
+        <div class="section-head"><h2>Model</h2></div>
+        <label class="field">Geometry<select id="model"><option value="exterior">Schematic exterior</option><option value="survey">Historical deck survey · 1911</option></select></label>
+        <div id="survey-controls" hidden>
+          <label class="field">Deck<select id="survey-deck"><option value="all">All ten levels</option></select></label>
+          <p id="survey-info" class="hint" role="status"></p>
+          <p class="hint"><a href="https://archive.org/details/the_shipbuilder_special_numbers_images_201909" target="_blank" rel="noopener">Original 1911 plates</a> · <a href="https://github.com/GWB2025/perspective-plot-studio/tree/main/reference/titanic" target="_blank" rel="noopener">Source catalogue</a></p>
+        </div>
+      </section>
       <section class="panel">
         <div class="section-head"><h2>Camera</h2><button id="reset" class="small">Reset</button></div>
         <div class="preset-grid" aria-label="Viewpoints">
@@ -52,7 +61,7 @@
           <a href="./index.html?world=titanic-a"><strong>A Deck</strong><span>Promenade, cabins and lounge</span><span aria-hidden="true">→</span></a>
           <a href="./index.html?world=titanic-d"><strong>D Deck</strong><span>Reception, cabins and dining area</span><span aria-hidden="true">→</span></a>
         </div>
-        <p class="hint">Separate partial interiors; not connected to the exterior by stairs.</p>
+        <p class="hint">These are the original illustrative interiors, not digitised historical layouts.</p>
       </section>
     </aside>
   </div>
@@ -66,8 +75,8 @@
     </div>
     <div class="export-right"><div id="export-stats" role="status">—</div><button id="export" class="primary">Export SVG</button></div>
   </section>
-  <div class="model-note"><strong>About the model:</strong> an original, illustrative reconstruction based on published principal dimensions. Hull form, fittings and interiors are approximate, not historic deck plans or a naval architecture model. <a href="https://titanicinternationalsociety.org/wp-content/uploads/2020/02/titanic-fact-sheet.pdf" target="_blank" rel="noopener">Dimension source</a>.</div>
-  <footer><a href="https://github.com/GWB2025/perspective-plot-studio">Source &amp; documentation</a><span>No external 3D assets required.</span></footer>
+  <div class="model-note"><strong>About the model:</strong> The exterior and walkable interiors are illustrative. The historical deck survey uses manually measured outlines from the 1911 shared Olympic/Titanic design, with approximate registration and flat nominal deck levels. It is not a verified April 1912 reconstruction. No historic walls, openings or stair connections are simulated yet. <a href="https://titanicinternationalsociety.org/wp-content/uploads/2020/02/titanic-fact-sheet.pdf" target="_blank" rel="noopener">Dimension source</a>.</div>
+  <footer><a href="https://github.com/GWB2025/perspective-plot-studio">Source &amp; documentation</a><span>Historical geometry: The Shipbuilder, June 1911.</span></footer>
 </main>
 </body>
 </html>

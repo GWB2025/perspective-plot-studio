@@ -28,3 +28,12 @@ for(const [name,azimuth,elevation,distance] of [
 }
 for(const [i,world] of TITANIC_INTERIORS.entries())
   await writeFile(new URL('titanic-deck-'+['a','d'][i]+'.json',folder),JSON.stringify(world,null,2)+'\n');
+
+// Reproducible survey linework samples with embedded historical provenance.
+const {buildDeckSurvey,exportSurveySVG}=await import('../src/titanic-survey.mjs');
+for(const selection of ['all','a']){
+  const lines=renderScene(buildDeckSurvey(selection),orbitCamera(selection==='all'?{azimuth:65,elevation:25,distance:310}:{azimuth:90,elevation:75,distance:230}),{mode:'wireframe',fov:selection==='all'?35:34,aspect:1.6,far:1500});
+  const result=exportSurveySVG(lines,{paper:'A4',orientation:'landscape',margin:8,aspect:1.6,penWidth:.36},selection);
+  await writeFile(new URL('titanic-1911-survey-'+selection+'.svg',folder),result.svg);
+  console.log('1911 survey '+selection+': '+result.segments+' paths, '+result.lengthMm.toFixed(1)+' mm pen-down travel');
+}

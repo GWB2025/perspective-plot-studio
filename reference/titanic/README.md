@@ -43,3 +43,51 @@ derived vector/3D geometry and publicly downloadable plots. No fee or terms
 were accepted. Pending response, 1911 geometry must always be labelled as such.
 
 See [catalogue.json](catalogue.json) for source links and exact file digests.
+
+## Preliminary measured geometry (v0.3)
+
+The survey is independent of the v0.2 schematic exterior and collision-aware
+interiors. Hand-traced pixel control points are in
+[`src/titanic-survey-data.mjs`](../../src/titanic-survey-data.mjs); the transform,
+validator, and provenance-aware SVG export are in
+[`src/titanic-survey.mjs`](../../src/titanic-survey.mjs). Render original PDF
+pages at 1.5 px/PDF point (108 dpi, unrotated) to reproduce their coordinate
+system: III 1983×1008, IV 2001×1008, V 1968×1008, VII 1409×1008.
+
+- Plate III: scale derived from the hull's apparent extremities (u=92 and
+  1932) and published length overall 269.06 m; origin u=1012.
+- Plate IV: representative maximum beam of 195.5 px and published beam
+  28.194 m, origin near the C Deck longitudinal midpoint u=990.5.
+- Plate V: same representative 195.5 px beam, origin near the F Deck
+  midpoint u=976.5. Registration across plates IV and V is provisional.
+- Plate VII: vertical ratio transferred from the Plate III midship
+  Boat-to-keel distance (approximately 202 px) to the engine section
+  (v=61 through 947). Each deck uses its nominal level, not true sheer
+  or camber. The lower Orlop is catalogued but not plotted separately
+  because its independent height and extent are not yet established.
+- The centreline on each plan is fitted visually and rotated out before
+  translating to metres (X starboard, Y up, Z forward). These measurements
+  are hand digitisation estimates, not exact survey control points.
+
+All outlines are closed linework; the model explicitly contains no faces
+or walkable floors. In particular, boiler/engine casings and discontinuous
+lower decks are not incorrectly made solid. B's bridge, poop and forecastle
+are separate components assigned to one nominal level. Three named A Deck
+room footprints plus two D Deck dining compartment footprints are first
+passes, with detailed walls, doors, floor openings and furnishings omitted.
+This is not a direct conversion of the Ningyou image.
+
+Choose **Historical deck survey · 1911** on Titanic World, then select one
+deck or all levels. The survey uses wireframe linework; existing camera
+presets/controls and SVG export remain available. Exported files contain
+source attribution and an explicit 1911/1912 accuracy warning in SVG
+descriptions; the descriptions add no plotter strokes.
+
+**Validation:** automated tests cover source eligibility, sheet identity,
+calibration axes, valid coordinate bounds, ordered levels, ring validation,
+deduplicated edges, per-deck filtering, projection and SVG dimensions/
+provenance. These are software checks, not a certification of historical
+accuracy. A subsequent pass should register original yard 401 plan sheets
+using common structural frames, trace openings, separate rooms, validate
+door/stair connections, and compare the 1911 design with verified 1912
+revisions before any new deck is presented as walkable.

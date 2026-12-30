@@ -2,7 +2,7 @@
 
 A small, dependency-free browser application for walking through original
 architectural worlds and turning the current perspective into pen-plotter
-drawings. Version 0.2.0.
+drawings. Version 0.3.0.
 
 ## Run
 
@@ -20,7 +20,7 @@ supports the required ES modules and Canvas APIs. Do not open index.html directl
 from Finder: the browser may block local module imports. No npm install is
 required for the application.
 
-## Titanic World (v0.2)
+## Titanic World (v0.3)
  
 Open **Titanic World** from the Studio header, or visit [the demonstration](https://gwb2025.github.io/perspective-plot-studio/titanic.html) when Pages is deployed. The exterior is an original procedural 3D mesh in metres, with hull stations, stepped superstructure, four raked funnels, masts, lifeboats and aperture linework. Main dimensions are based on the [Titanic International Society's fact sheet](https://titanicinternationalsociety.org/wp-content/uploads/2020/02/titanic-fact-sheet.pdf): overall length 882 ft 9 in (269.06 m), beam 92 ft 6 in (28.194 m), keel to funnel top 175 ft (53.34 m).
 
@@ -41,10 +41,30 @@ Open **Titanic World** from the Studio header, or visit [the demonstration](http
   A4 samples are provided, plus [A Deck](examples/titanic-deck-a.json) and
   [D Deck](examples/titanic-deck-d.json) JSON.
 
-**Accuracy and provenance:** This is a schematic software demonstration, not
-a historically accurate digital twin. The hull stations, deck levels, fittings,
+### Historical deck survey (new in v0.3)
+
+Select **Historical deck survey · 1911** in the model selector or open the
+[historical survey directly](https://gwb2025.github.io/perspective-plot-studio/titanic.html?model=survey).
+Ten nominal levels (Boat, A–G, Orlop and tank top) are drawn from the actual
+1911 *Shipbuilder* general arrangement plates III–V; nominal elevations
+are estimated using Plate VII. Select a single deck or the whole stack.
+The first measured A/D room footprints are included. The 1911 drawings
+represent the shared Olympic/Titanic design, not confirmed April 1912 geometry.
+The linework is approximate, flat, and not walkable; it does not replace the
+schematic exterior or original interior demos. Exported SVGs preserve the
+source and accuracy note. Samples: [all levels](examples/titanic-1911-survey-all.svg)
+and [A Deck](examples/titanic-1911-survey-a.svg).
+
+The [historical source register](reference/titanic/) includes acquisition
+digests, licence status, plate/page references, registration procedure and
+remaining research. Only the public-domain-marked 1911 plates were traced;
+permission-pending sources are not redistributed. An enquiry for original
+Titanic-specific yard 401 plans has been sent to the Harland & Wolff archive.
+
+**Accuracy and provenance:** The original exterior/interior models remain
+a schematic software demonstration, not a historically accurate digital twin. The hull stations, deck levels, fittings,
 and room layout were authored specifically for this project and are illustrative;
-no third-party meshes, game geometry, textures or archival deck drawings are
+no third-party meshes, game geometry, textures or archival scan files are
 distributed. The partial interiors do not share a global coordinate frame
 with the exterior yet. Detailed historical research, general 3D model import,
 orthographic/section views and inter-deck navigation remain future work.
@@ -108,7 +128,9 @@ A Rust/WASM core remains an option if profiling identifies a need.
 - `src/app.mjs`: browser interaction, rendering, navigation and downloads.
 - `src/titanic.mjs`: general triangle-based mesh builder, procedural Titanic exterior,
   constrained orbit camera and two validated interior definitions.
-- `src/titanic-app.mjs`: exterior controls, canvas rendering and physical SVG export.
+- `src/titanic-app.mjs`: exterior and historical survey controls, canvas rendering and physical SVG export.
+- `src/titanic-survey-data.mjs` / `src/titanic-survey.mjs`: source-traced survey control points, calibration, validation and linework.
+- `tests/titanic-survey.test.mjs`: calibration, provenance, levels, bounds, selection and physical SVG output.
 - `tests/titanic.test.mjs`: test-first hull dimensions, triangulation, camera aim,
   clipping, occlusion, SVG output and interior coverage/collision.
 
@@ -130,7 +152,7 @@ npm test
 npm run example
 ```
 
-39 unit/integration tests currently cover the mathematical components,
+49 unit/integration tests currently cover the mathematical components,
 two original environments, Titanic exterior and both partial decks, a range of headings and pitches, navigation,
 and physical SVG exports. The example command regenerates the JSON and SVG
 files deterministically. GitHub Actions runs the regression suite.

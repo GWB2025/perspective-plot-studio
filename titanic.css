@@ -20,3 +20,7 @@
 .model-note{margin-top:14px;padding:12px 14px;color:var(--muted);border:1px solid var(--line);border-radius:8px;font-size:12px;background:white}
 .model-note a{color:var(--accent)}
 @media(max-width:560px){.ship-intro h2{font-size:24px}.ship-dimensions{gap:9px 16px}.ship-dimensions strong{font-size:15px}.view-caption{flex-wrap:wrap;gap:4px}}
+#survey-controls{margin-top:10px}
+#survey-controls[hidden]{display:none}
+#survey-controls .hint{margin-top:8px}
+#survey-controls a{color:var(--accent)}
