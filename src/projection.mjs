@@ -139,7 +139,7 @@ export function renderScene(scene,camera,{fov=58,aspect=1.6,mode='hidden',near=.
     if(Math.hypot(line[0].x-line[1].x,line[0].y-line[1].y)<EPS)continue;
     for(const [lo,hi] of visibleIntervals(line,faces)){
       const a=mix2(...line,lo),b=mix2(...line,hi);
-      if(Math.hypot(b.x-a.x,b.y-a.y)>EPS)segments.push({a,b});
+      if(Math.hypot(b.x-a.x,b.y-a.y)>EPS)segments.push(edge.style?{a,b,style:edge.style}:{a,b});
     }
   }
   return segments;
