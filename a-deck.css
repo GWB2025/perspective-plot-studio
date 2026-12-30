@@ -1,0 +1,6 @@
+.historical-label{background:#e7eee8;color:var(--accent);border:1px solid #cbdccd;border-radius:7px;padding:8px 12px;font-weight:600;font-size:12px}
+.deck-plan{margin-top:16px}.plan-scroll{overflow-x:auto}
+#plan{display:block;width:100%;min-width:680px;aspect-ratio:5.8;background:var(--paper);border-radius:6px;border:1px solid #dfdfd1}
+.plan-direction{font-size:12px;color:var(--muted)}
+.legend .wall-key{background:#344841}.legend .blocked-key{background:#c9d1c9}.legend .drawn-key{background:#278363}.legend .inferred-key{background:#bf791c}.legend .position-key{background:#326b96;border-radius:50%}
+.side .field+.field{margin-top:9px}.historical-deck-link{border-color:#8eb8a1!important}

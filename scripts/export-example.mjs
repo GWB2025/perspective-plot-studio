@@ -37,3 +37,16 @@ for(const selection of ['all','a']){
   await writeFile(new URL('titanic-1911-survey-'+selection+'.svg',folder),result.svg);
   console.log('1911 survey '+selection+': '+result.segments+' paths, '+result.lengthMm.toFixed(1)+' mm pen-down travel');
 }
+
+// Trace-based historical A Deck: plan and three named public-room viewpoints.
+const {A_DECK_MODEL,planProjection,stationCamera,exportADeckSVG}=await import('../src/titanic-a-deck.mjs');
+const plan=planProjection(A_DECK_MODEL);
+const aDeckSettings={paper:'A4',orientation:'landscape',margin:8,penWidth:.36};
+for(const [name,lines,aspect] of [
+  ['plan',plan.lines,plan.aspect],
+  ...['smoking','lounge','reading'].map(id=>[id,renderScene(A_DECK_MODEL.scene,stationCamera(id),{fov:65,aspect:1.6,far:300}),1.6])
+]){
+  const result=exportADeckSVG(lines,{...aDeckSettings,aspect},name==='plan'?'plan':'perspective');
+  await writeFile(new URL('titanic-1911-a-deck-'+name+'.svg',folder),result.svg);
+  console.log('A Deck '+name+': '+result.segments+' paths, '+result.lengthMm.toFixed(1)+' mm pen-down travel');
+}

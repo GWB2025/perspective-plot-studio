@@ -1,6 +1,6 @@
 {
   "catalogueVersion": 1,
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "sources": [
     {
       "id": "SB1911",
@@ -192,7 +192,7 @@
       "status": "identified-not-acquired",
       "rights": "Reuse terms to be checked",
       "publicGeometry": false,
-      "historicalScope": "Titanic-specific; late 1912 plan; LMQ/1/14/23"
+      "historicalScope": "Titanic-specific first-class accommodation plan dated 20 March 1912; LMQ/1/14/23"
     },
     {
       "id": "BEVERIDGE",
@@ -211,6 +211,18 @@
       "rights": "CC BY-NC-ND 4.0, no public adaptations under this licence",
       "publicGeometry": false,
       "historicalScope": "Modern reconstruction"
+    },
+    {
+      "id": "SSH1912",
+      "title": "First Class Deck Plan, Steamship Titanic",
+      "date": "c. 1912",
+      "source": "https://shiphistory.org/first-class-deck-plan-steamship-titanic/",
+      "accession": "L2021.003.002",
+      "status": "identified; online catalogue consulted",
+      "rights": "Not established for public adaptation; reference only",
+      "publicGeometry": false,
+      "historicalScope": "Titanic-specific first-class passenger plan; A–E decks; corroborative, not an engineering as-fitted survey",
+      "credit": "Steamship Historical Society of America"
     }
   ]
 }

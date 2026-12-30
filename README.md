@@ -2,7 +2,7 @@
 
 A small, dependency-free browser application for walking through original
 architectural worlds and turning the current perspective into pen-plotter
-drawings. Version 0.3.0.
+drawings. Version 0.4.0.
 
 ## Run
 
@@ -20,7 +20,7 @@ supports the required ES modules and Canvas APIs. Do not open index.html directl
 from Finder: the browser may block local module imports. No npm install is
 required for the application.
 
-## Titanic World (v0.3)
+## Titanic World (v0.4)
  
 Open **Titanic World** from the Studio header, or visit [the demonstration](https://gwb2025.github.io/perspective-plot-studio/titanic.html) when Pages is deployed. The exterior is an original procedural 3D mesh in metres, with hull stations, stepped superstructure, four raked funnels, masts, lifeboats and aperture linework. Main dimensions are based on the [Titanic International Society's fact sheet](https://titanicinternationalsociety.org/wp-content/uploads/2020/02/titanic-fact-sheet.pdf): overall length 882 ft 9 in (269.06 m), beam 92 ft 6 in (28.194 m), keel to funnel top 175 ft (53.34 m).
 
@@ -41,7 +41,36 @@ Open **Titanic World** from the Studio header, or visit [the demonstration](http
   A4 samples are provided, plus [A Deck](examples/titanic-deck-a.json) and
   [D Deck](examples/titanic-deck-d.json) JSON.
 
-### Historical deck survey (new in v0.3)
+### Walkable historical A Deck (new in v0.4)
+
+Open [Historical A Deck · 1911](https://gwb2025.github.io/perspective-plot-studio/a-deck.html)
+from the Go inside panel. This is the first source-traced walkable interior:
+195 wall segments, 61 nominal door gaps (14 discernible door symbols and
+47 interpreted openings), 11 blocked spaces and 11 starting viewpoints.
+Explore the Smoking Room, Lounge, Reading and Writing Room, palm court,
+first-class entrances, corridors and promenade. A Deck is registered to the
+v0.3 survey in global metres; arbitrary-angle walls now permit non-rectangular
+bays and stepped partitions. Swept-disc collision handles continuous movement,
+wall sliding, door gaps and deck-perimeter barriers.
+
+The plan tracks the observer and heading, differentiates blocked spaces from
+walls and distinguishes discernible doors from interpreted gaps. The perspective
+and orthographic plan export at physical paper size. Ready-to-plot A4 samples:
+[whole deck plan](examples/titanic-1911-a-deck-plan.svg),
+[Smoking Room](examples/titanic-1911-a-deck-smoking.svg),
+[Lounge](examples/titanic-1911-a-deck-lounge.svg) and
+[Reading and Writing Room](examples/titanic-1911-a-deck-reading.svg).
+
+This is an interpretation of the 1911 shared design, **not a verified April
+1912 as-fitted model**. Cabin subdivisions, door widths and wall heights are
+approximate; the forward promenade enclosure specific to Titanic in 1912 is
+not represented. Staircases are barriers, not inter-deck connectors. Furniture,
+windows, deck sheer, camber and fine architectural details are not represented.
+The [validation record](reference/titanic/a-deck-validation.md) separates
+evidence, estimates and known omissions. The earlier illustrative models and
+historical outline survey remain available.
+
+### Historical deck survey (v0.3)
 
 Select **Historical deck survey · 1911** in the model selector or open the
 [historical survey directly](https://gwb2025.github.io/perspective-plot-studio/titanic.html?model=survey).
@@ -50,7 +79,7 @@ Ten nominal levels (Boat, A–G, Orlop and tank top) are drawn from the actual
 are estimated using Plate VII. Select a single deck or the whole stack.
 The first measured A/D room footprints are included. The 1911 drawings
 represent the shared Olympic/Titanic design, not confirmed April 1912 geometry.
-The linework is approximate, flat, and not walkable; it does not replace the
+The survey linework is approximate, flat, and not itself walkable; it does not replace the
 schematic exterior or original interior demos. Exported SVGs preserve the
 source and accuracy note. Samples: [all levels](examples/titanic-1911-survey-all.svg)
 and [A Deck](examples/titanic-1911-survey-a.svg).
@@ -65,8 +94,8 @@ Titanic-specific yard 401 plans has been sent to the Harland & Wolff archive.
 a schematic software demonstration, not a historically accurate digital twin. The hull stations, deck levels, fittings,
 and room layout were authored specifically for this project and are illustrative;
 no third-party meshes, game geometry, textures or archival scan files are
-distributed. The partial interiors do not share a global coordinate frame
-with the exterior yet. Detailed historical research, general 3D model import,
+distributed. The original schematic partial interiors do not share a global coordinate frame
+with the exterior yet. The v0.4 historical A Deck uses the survey datum. Detailed historical research, general 3D model import,
 orthographic/section views and inter-deck navigation remain future work.
 
 ## Walk and plot
@@ -130,6 +159,9 @@ A Rust/WASM core remains an option if profiling identifies a need.
   constrained orbit camera and two validated interior definitions.
 - `src/titanic-app.mjs`: exterior and historical survey controls, canvas rendering and physical SVG export.
 - `src/titanic-survey-data.mjs` / `src/titanic-survey.mjs`: source-traced survey control points, calibration, validation and linework.
+- `src/interior-geometry.mjs`: arbitrary-angle wall paths, gap compilation, swept-disc collision and polygon barriers.
+- `src/titanic-a-deck-data.mjs` / `src/titanic-a-deck.mjs`: hand-traced Plate III wall paths, source evidence, metric model, viewpoint stations, plan projection and provenance-aware SVGs.
+- `src/a-deck-app.mjs`: historical A Deck browser controller, continuous walking, plan and perspective exports.
 - `tests/titanic-survey.test.mjs`: calibration, provenance, levels, bounds, selection and physical SVG output.
 - `tests/titanic.test.mjs`: test-first hull dimensions, triangulation, camera aim,
   clipping, occlusion, SVG output and interior coverage/collision.
@@ -152,21 +184,25 @@ npm test
 npm run example
 ```
 
-49 unit/integration tests currently cover the mathematical components,
+62 unit/integration tests currently cover the mathematical components,
 two original environments, Titanic exterior and both partial decks, a range of headings and pitches, navigation,
+historical A Deck door/route collision and browser-controller tests,
 and physical SVG exports. The example command regenerates the JSON and SVG
 files deterministically. GitHub Actions runs the regression suite.
 
 ## Scope and next steps
 
 This is a first prototype, not a full 3D game engine. Original walkable interior geometry is
-rectilinear 2.5D (one floor and ceiling per cell; no stacked rooms, curved
-walls, arbitrary oblique walls or textures). The exterior uses unrestricted
+rectilinear 2.5D (one floor and ceiling per cell). The historical A Deck engine
+adds arbitrary-angle walls on a single flat level, but not curved walls,
+stacked rooms or textures. The exterior uses unrestricted
 triangles and explicit feature edges, but is not a walkable 3D mesh. There is no direct USB plotter
 control; SVG Plotter TA4 performs hardware communication. Browser responsiveness
 and physical plotting should be validated on the target Mac/iPad and T-A4.
-Next steps might include a visual plan editor, saved camera views, oblique walls,
-hatching, and plot-path ordering.
+Next steps: verify 1912 changes (especially the promenade enclosure), refine
+room openings and cabin partitions, add historical features and a second
+registered deck, then implement physical staircase connections. A visual plan
+editor, saved camera views, hatching and plot-path ordering remain useful.
 
 ## Acknowledgements
 

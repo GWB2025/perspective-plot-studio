@@ -1,2 +1,2 @@
-{"name":"perspective-plot-studio","version":"0.3.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","example":"node scripts/export-example.mjs"}}
+{"name":"perspective-plot-studio","version":"0.4.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","example":"node scripts/export-example.mjs"}}
 

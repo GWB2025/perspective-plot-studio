@@ -91,3 +91,15 @@ accuracy. A subsequent pass should register original yard 401 plan sheets
 using common structural frames, trace openings, separate rooms, validate
 door/stair connections, and compare the 1911 design with verified 1912
 revisions before any new deck is presented as walkable.
+
+
+## Walkable A Deck (v0.4)
+
+The first preliminary wall trace, door openings and blocked stair/service
+enclosures reuse Plate III and the v0.3 metric coordinate transform. This
+separate model is navigable; the ten-level survey remains linework.
+See [A Deck validation and limitations](a-deck-validation.md) for the
+transcription and 1912 comparison. Catalogue records at the Steamship
+Historical Society of America and Royal Museums Greenwich identify 1912
+passenger plans; both are reference-only pending verification of reuse rights
+and structural precision. Neither was traced into the published model.
