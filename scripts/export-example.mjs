@@ -66,3 +66,21 @@ for(const [name,selection,kind,lines,aspect,styles] of [
  await writeFile(new URL('titanic-1911-'+name+'.svg',folder),out.svg);
  console.log('v0.5 '+name+': '+out.segments+' paths, '+out.lengthMm.toFixed(1)+' mm pen-down travel');
 }
+
+// v0.6 source-constrained model samples. Separate filenames preserve baseline bytes.
+const V6=await import('../src/titanic-world-v6.mjs');
+let bc=V6.enterGrandStair(V6.stationState('b','stairfoot'),'bc-starboard');
+bc=V6.moveGrandStair(bc,.75);bc.pitch=-.6;
+const cPlan=planProjection(V6.DECKS.c.model),studyPlan=planProjection(V6.getDecks('1912-study').b.model),section=V6.sectionProjection(0),sectionDetail=V6.sectionProjection(0,'1911','staircase');
+const samples=[
+ ['c-deck-plan','c','plan',cPlan.lines,cPlan.aspect,'1911'],
+ ['section','all','section',section.lines,section.aspect,'1911'],
+ ['section-detail','all','section',sectionDetail.lines,sectionDetail.aspect,'1911'],
+ ['1912-b-study','b','plan',studyPlan.lines,studyPlan.aspect,'1912-study'],
+ ...[['c-cabin','c',V6.stationState('c','cabin')],['bc-staircase','stair',bc],['1912-a-promenade','a',V6.stationState('a','forward-promenade','1912-study')]].map(([name,selection,state])=>[name,selection,'perspective',renderScene(V6.worldScene(state),V6.worldCamera(state),{fov:65,aspect:1.6,far:300}),1.6,state.revision])
+];
+for(const [name,selection,kind,lines,aspect,revision] of samples){
+ const out=V6.exportTitanicInteriorSVG(lines,{...aDeckSettings,aspect},selection,kind,revision);
+ await writeFile(new URL('titanic-v06-'+name+'.svg',folder),out.svg);
+ console.log('v0.6 '+name+': '+out.segments+' paths, '+out.lengthMm.toFixed(1)+' mm pen-down travel');
+}

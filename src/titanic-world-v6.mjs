@@ -76,11 +76,12 @@ const aScreens=DECKS.a.model.segments.filter(s=>['perimeter:6','perimeter:8'].in
 });
 export const STUDY={screenLength,aScreens,reportedDeckSeparation:9*.3048,sourceId:'INQUIRY1912'};
 const studyBlocks=[];
-for(const [side,y0,y1] of [['port',94,112],['starboard',247,264]]){
- for(const [i,[x0,x1]] of [[740,812],[819,903],[903,992],[1000,1085],[1092,1208]].entries())
-  studyBlocks.push(rect('study-'+side+'-'+i,'study',x0,y0,x1,y1,bDeckPoint));
- for(const [i,[x0,x1]] of [[1278,1332],[1337,1402],[1407,1463],[1468,1528]].entries())
-  studyBlocks.push(rect('study-forward-'+side+'-'+i,'study',x0,side==='port'?88:243,x1,side==='port'?108:262,bDeckPoint));
+for(const [side,low,high] of [['port',112,108],['starboard',247,243]]){
+ // Interpolate the 1911 outline, leaving only an illustrative 0.10 m
+ // clearance (less than observer radius); no new room subdivision claimed.
+ const outer=u=>side==='port'?92+(80-92)*(u-408)/(1551-408)+.7:279+(268-279)*(u-410)/(1550-410)-.7;
+ const band=(id,x0,x1,inside)=>({id,kind:'study',height:2.65,ring:metric([[x0,outer(x0)],[x1,outer(x1)],[x1,inside],[x0,inside]],bDeckPoint)});
+ studyBlocks.push(band('study-'+side,740,1208,low),band('study-forward-'+side,1278,1528,high));
 }
 // Block revised restaurant/reception programme rather than invent the
 // exact Café Parisien furniture, partitions and navigable doorway schedule.
@@ -153,6 +154,12 @@ function furnitureTops(model){
  for(const o of model.obstacles.filter(o=>o.kind==='furniture')){
   const vertices=o.ring.map(p=>[p[0],model.baseY+o.height,p[1]]);
   faces.push({vertices,kind:'furniture top'});vertices.forEach((a,i)=>edges.push({a,b:vertices[(i+1)%vertices.length],style:'detail'}));
+  if(o.id==='c-bed'){
+   const [a,b,c,d]=vertices,at=(u,v,h)=>a.map((x,i)=>x+(b[i]-x)*u+(d[i]-x)*v+(i===1?h:0));
+   const pillow=[at(.08,.07,.10),at(.92,.07,.10),at(.92,.25,.10),at(.08,.25,.10)];
+   faces.push({vertices:pillow,kind:'pillow'});pillow.forEach((a,i)=>edges.push({a,b:pillow[(i+1)%4],style:'detail'}));
+   edges.push({a:at(0,.36,.005),b:at(1,.36,.005),style:'detail'});
+  }
  }
  return {faces,edges};
 }
@@ -171,7 +178,8 @@ function deckStructure(deck,revision,{hatch,detail}){
  if(deck==='a'&&revision==='1912-study')for(const s of aScreens)replace(s.id,s.a,s.b,25);
  if(deck==='b'&&revision==='1911')for(const id of ['perimeter:0','perimeter:2']){
   const s=segments.find(s=>s.id===id),mix=t=>s.a.map((v,i)=>v+(s.b[i]-v)*t);
-  replace(id,mix(.255),mix(.945),40);
+  const f=id==='perimeter:0'?[(700-408)/(1551-408),(1485-408)/(1551-408)]:[(1550-1485)/(1550-410),(1550-700)/(1550-410)];
+  replace(id,mix(f[0]),mix(f[1]),40);
  }
  const p=deck==='a'?aDeckPoint:deck==='b'?bDeckPoint:cDeckPoint;
  const ring=deck==='a'?[[1270,855],[1290,855],[1290,898],[1270,898]]:deck==='b'?[[1270,155],[1294,155],[1294,200],[1270,200]]:[[1270,400],[1286,400],[1286,427],[1270,427]];
@@ -187,7 +195,7 @@ function localFloors(deck,revision){
 }
 export function worldScene(state,{hatch=false,detail=true}={}){
  const revision=state.revision??'1911',route=STAIR_ROUTES[state.route],ids=state.kind==='stair'?[route.upper,route.lower]:[state.deck];
- const stairs=Object.values(STAIR_ROUTES).filter(r=>ids.some(id=>r.upper===id||r.lower===id)).map(r=>stairMesh[r.id]);
+ const stairs=Object.values(STAIR_ROUTES).filter(r=>route?(route.id==='ab'?r.id==='ab':r.id.startsWith('bc-')):ids.some(id=>r.upper===id||r.lower===id)).map(r=>stairMesh[r.id]);
  return union(...ids.map(id=>deckStructure(id,revision,{hatch,detail})),...ids.map(id=>localFloors(id,revision)),...stairs);
 }
 // A true orthographic longitudinal cut (constant transverse x). The vertical
@@ -196,11 +204,16 @@ function cutZ(a,b,x){
  if((a[0]<=x&&x<b[0])||(b[0]<=x&&x<a[0]))return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);
  return null;
 }
-export function sectionProjection(x=0,revision='1911'){
+export function sectionProjection(x=0,revision='1911',focus='full'){
  if(!Number.isFinite(x)||Math.abs(x)>14)throw new RangeError('Invalid section plane');
  const decks=getDecks(revision),all=Object.values(decks),zs=all.flatMap(d=>d.model.boundary.map(p=>p[1]));
- const min=Math.min(...zs)-3,max=Math.max(...zs)+3,w=max-min,cy=(all[0].model.baseY+all.at(-1).model.baseY+2.65)/2,h=Math.max(w/8,14),project=([z,y])=>({x:2*(z-(max+min)/2)/w,y:2*(y-cy)/h}),lines=[];
- const emit=(a,b,style='structure')=>lines.push({a:project(a),b:project(b),style});
+ if(!['full','staircase'].includes(focus))throw new RangeError('Unknown section focus');
+ const min=focus==='full'?Math.min(...zs)-3:z-9,max=focus==='full'?Math.max(...zs)+3:z+12,w=max-min,cy=(all[0].model.baseY+all.at(-1).model.baseY+2.65)/2,h=Math.max(w/8,12),project=([z,y])=>({x:2*(z-(max+min)/2)/w,y:2*(y-cy)/h}),lines=[];
+ const emit=(a,b,style='structure')=>{
+  if(a[0]===b[0]){if(a[0]<min||a[0]>max)return;}
+  else{const t0=(min-a[0])/(b[0]-a[0]),t1=(max-a[0])/(b[0]-a[0]),lo=Math.max(0,Math.min(t0,t1)),hi=Math.min(1,Math.max(t0,t1));if(lo>hi)return;const mix=t=>a.map((v,i)=>v+t*(b[i]-v));[a,b]=[mix(lo),mix(hi)];}
+  lines.push({a:project(a),b:project(b),style});
+ };
  const levels=[];
  for(const d of all){
   const {boundary,segments,baseY}=d.model,ends=boundary.map((a,i)=>cutZ(a,boundary[(i+1)%boundary.length],x)).filter(v=>v!==null).sort((a,b)=>a-b);

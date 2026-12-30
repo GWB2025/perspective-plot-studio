@@ -273,6 +273,28 @@
       "publicGeometry": false,
       "historicalScope": "Photograph of Olympic, not Titanic; published in The Shipbuilder 1911",
       "credit": "William H. Rau"
+    },
+    {
+      "id": "INQUIRY1912",
+      "title": "Report on the Loss of the S.S. Titanic, British Wreck Commissioner’s Inquiry (US Congressional Serial Set publication)",
+      "date": "1912",
+      "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06179_00_00-019-0933-0000/pdf/SERIALSET-06179_00_00-019-0933-0000.pdf#page=18",
+      "status": "consulted-online",
+      "rights": "Historical government record; factual dimensions and descriptions only, no scan or text reproduced",
+      "publicGeometry": false,
+      "historicalScope": "Printed pp. 17–18; A Deck 192 ft steel weather screens on both sides; A–B and B–C 9 ft; B Deck altered accommodation, restaurant reception/pantry; C Deck continuous, first-class staterooms and enquiry/purser offices.",
+      "credit": "British Wreck Commissioner’s Inquiry (1912), U.S. Government Publishing Office, GovInfo"
+    },
+    {
+      "id": "SB1911TEXT",
+      "title": "Passenger Accommodation, The Shipbuilder Olympic and Titanic special number",
+      "date": "1911-06",
+      "source": "https://www.encyclopedia-titanica.org/passenger-accommodation.html",
+      "status": "consulted-online",
+      "rights": "Historical textual facts only; modern transcription not redistributed",
+      "publicGeometry": false,
+      "historicalScope": "Period public-room, passenger accommodation and fixture descriptions. Factual context for types of fittings; exact positions not specified.",
+      "credit": "The Shipbuilder, 1911; online transcription at Encyclopedia Titanica."
     }
   ]
 }

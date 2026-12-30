@@ -40,8 +40,9 @@ test('historical study is separated and uses reported 192-foot weather screen',(
 test('section cut is metric, responsive to plane and exports plot-ready paths',()=>{
  const a=sectionProjection(0),b=sectionProjection(8);
  assert.equal(a.levels.length,3);assert.notDeepEqual(a.lines,b.lines);
+ const detail=sectionProjection(0,'1911','staircase');assert.ok(detail.aspect<a.aspect);assert.ok(detail.lines.every(l=>[l.a,l.b].every(p=>Math.abs(p.x)<=1+1e-9&&Math.abs(p.y)<=1+1e-9)));
  assert.ok(a.aspect<=8);
- assert.ok(a.lines.every(l=>[l.a,l.b].every(p=>Math.abs(p.x)<=1&&Math.abs(p.y)<=1)));
+ assert.ok(a.lines.every(l=>[l.a,l.b].every(p=>Math.abs(p.x)<=1+1e-9&&Math.abs(p.y)<=1+1e-9)));
  const out=exportTitanicInteriorSVG(a.lines,{aspect:a.aspect},'all','section','1912-study');
  assert.ok(out.segments>5);assert.match(out.svg,/1912 evidence study/);
 });

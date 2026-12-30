@@ -113,3 +113,11 @@ bundled imagery. The new B Deck trace uses the 1911 *Shipbuilder* Plate IV,
 and the provisional A–B stair is a separately identified engineering
 interpretation. No response to the 29 December archive enquiry was found
 at the time of release.
+
+## v0.6: source-constrained extension
+
+See [v0.6-validation.md](v0.6-validation.md) for the limited C Deck trace,
+the 1912 inquiry evidence study, fittings and section drawing. The archived
+NARA image is still reference-only and no new museum reuse clearance has been
+received. The catalogue now identifies the 1912 inquiry and 1911 descriptive
+text as additional factual sources.

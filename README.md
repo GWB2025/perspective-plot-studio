@@ -2,7 +2,7 @@
 
 A small, dependency-free browser application for walking through original
 architectural worlds and turning the current perspective into pen-plotter
-drawings. Version 0.5.0.
+drawings. Version 0.6.0.
 
 ## Run
 
@@ -20,7 +20,7 @@ supports the required ES modules and Canvas APIs. Do not open index.html directl
 from Finder: the browser may block local module imports. No npm install is
 required for the application.
 
-## Titanic World (v0.5)
+## Titanic World (v0.6)
  
 Open **Titanic World** from the Studio header, or visit [the demonstration](https://gwb2025.github.io/perspective-plot-studio/titanic.html) when Pages is deployed. The exterior is an original procedural 3D mesh in metres, with hull stations, stepped superstructure, four raked funnels, masts, lifeboats and aperture linework. Main dimensions are based on the [Titanic International Society's fact sheet](https://titanicinternationalsociety.org/wp-content/uploads/2020/02/titanic-fact-sheet.pdf): overall length 882 ft 9 in (269.06 m), beam 92 ft 6 in (28.194 m), keel to funnel top 175 ft (53.34 m).
 
@@ -41,7 +41,41 @@ Open **Titanic World** from the Studio header, or visit [the demonstration](http
   A4 samples are provided, plus [A Deck](examples/titanic-deck-a.json) and
   [D Deck](examples/titanic-deck-d.json) JSON.
 
-### Connected historical decks (new in v0.5)
+### v0.6: C Deck, branching Grand Staircase and the 1912 evidence study
+
+Open [Historical interiors](https://gwb2025.github.io/perspective-plot-studio/a-deck.html).
+Select A, B or **C Deck · forward accommodation**. C is a deliberately limited
+forward first-class entrance/accommodation slice registered to Plate IV. Walk
+around the purser/enquiry office frontage, either cabin corridor, and a single
+illustrative furnished cabin. The remaining C Deck and exact cabin numbers
+are not reconstructed.
+
+- **Navigation:** choose a Grand Staircase landing; at B starboard, choose
+  A or C. At C, select which branch to ascend. The two lower flights share a
+  return path; treads, landings and geometric balustrade motifs are interpreted.
+- **Historical model:** switch between the 1911 shared-design trace and a
+  separately labelled 1912 evidence study. The latter adds 58.5216 m A Deck
+  weather screens per side and indicative blocked B accommodation/restaurant
+  extensions. It is NOT an authenticated 1912 deck plan. No archive scan is
+  reproduced or traced into this study.
+- **Fittings:** simplified tables, writing furniture, bed and wardrobe with
+  collision footprints. Type and location context are historically supported;
+  dimensions and exact placements are illustrative.
+- **Section:** move the transverse cut across the three modelled deck levels.
+  The orthographic section preserves metric scale, shows the projected observer
+  and dashed stair guides, and can be exported as an SVG.
+- **Samples:** [C Deck plan](examples/titanic-v06-c-deck-plan.svg),
+  [C cabin](examples/titanic-v06-c-cabin.svg),
+  [B–C staircase](examples/titanic-v06-bc-staircase.svg),
+  [section](examples/titanic-v06-section.svg),
+  [1912 A promenade](examples/titanic-v06-1912-a-promenade.svg),
+  [1912 B study plan](examples/titanic-v06-1912-b-study.svg).
+
+See the [v0.6 validation and evidence record](reference/titanic/v0.6-validation.md)
+for independent archival facts, trace decisions, registration and limitations.
+Prior v0.5 example files and modules remain reproducible.
+
+### Connected historical decks (v0.5 baseline)
 
 Open [Historical A & B Decks](https://gwb2025.github.io/perspective-plot-studio/a-deck.html).
 Select A or B and a named viewpoint. B Deck is the central bridge portion of

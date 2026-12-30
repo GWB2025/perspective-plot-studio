@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DECKS} from '../src/titanic-decks.mjs';
+import {DECKS} from '../src/titanic-world-v6.mjs';
 
 test('historical A Deck controller starts, navigates and exports both views',async()=>{
   const html=readFileSync(new URL('../a-deck.html',import.meta.url),'utf8');
@@ -21,7 +21,7 @@ test('historical A Deck controller starts, navigates and exports both views',asy
   }
   for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))el.set(id,new Element(id));
   const $=id=>el.get(id);
-  for(const [id,v] of Object.entries({deck:'a',weight:'uniform',station:'aft-promenade',mode:'hidden',paper:'A4',orientation:'landscape',margin:'8',nib:'.36','export-kind':'perspective'}))$(id).value=v;
+  for(const [id,v] of Object.entries({revision:'1911','section-cut':'0',deck:'a',weight:'uniform',station:'aft-promenade',mode:'hidden',paper:'A4',orientation:'landscape',margin:'8',nib:'.36','export-kind':'perspective'}))$(id).value=v;
   const buttons=['w','s','a','d','arrowleft','arrowright','arrowup','arrowdown'].map(k=>Object.assign(new Element(),{dataset:{key:k}}));
   const oldTimeout=globalThis.setTimeout;
   Object.assign(globalThis,{document:{getElementById:$,querySelectorAll:()=>buttons,createElement:()=>new Element(),addEventListener(){}},
@@ -59,6 +59,21 @@ test('historical A Deck controller starts, navigates and exports both views',asy
     assert.match($('deck-title').textContent,/A Deck/);
     $('export-kind').value='plan';$('export-kind').trigger('change');$('export').trigger('click');
     assert.equal(downloads.at(-1),'titanic-1911-a-deck-plan-a4.svg');
+    $('deck').value='b';$('deck').trigger('change');frame(13050);
+    $('station').value='stairfoot';$('station').trigger('change');frame(13100);
+    assert.equal($('stair-secondary').disabled,false);
+    $('stair-secondary').trigger('click');frame(13150);
+    assert.match($('deck-title').textContent,/B ↔ C/);
+    $('view').trigger('keydown',{key:'w'});
+    for(let i=1;i<=240;i++)frame(13150+i*50);
+    $('view').trigger('keyup',{key:'w'});frame(25200);
+    assert.equal($('deck').value,'c');
+    $('revision').value='1912-study';$('revision').trigger('change');frame(25250);
+    assert.match($('historical-status').textContent,/1912 evidence study/);
+    $('section-cut').value='8';$('section-cut').trigger('input');frame(25300);
+    assert.match($('section-label').textContent,/8.0 m/);
+    $('export-kind').value='section';$('export-kind').trigger('change');$('export').trigger('click');
+    assert.equal(downloads.at(-1),'titanic-1912-study-longitudinal-section-a4.svg');
   }finally{
     for(const k of ['document','window','location','ResizeObserver','devicePixelRatio','requestAnimationFrame'])delete globalThis[k];
     globalThis.setTimeout=oldTimeout;

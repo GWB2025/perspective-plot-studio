@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Historical interiors · Titanic World</title>
-<meta name="description" content="Walk the 1911 historical A and B Deck traces and export perspective and plan pen plots.">
+<meta name="description" content="Walk the 1911 historical A, B and forward C Deck traces and export perspective and plan pen plots.">
 <link rel="stylesheet" href="./style.css?v=0.4.0">
 <link rel="stylesheet" href="./titanic.css?v=0.4.0">
 <link rel="stylesheet" href="./a-deck.css?v=0.4.0">
@@ -13,12 +13,12 @@
 <body>
 <header>
   <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div><div><h1>Titanic World · Historical interiors</h1><p>Perspective Plot Studio</p></div></div>
-  <div class="top-actions"><a class="studio-link" href="./titanic.html">Titanic World</a><span class="version">v0.5.0</span></div>
+  <div class="top-actions"><a class="studio-link" href="./titanic.html">Titanic World</a><span class="version">v0.6.0</span></div>
 </header>
 <main>
   <section class="ship-intro">
-    <div><h2 id="deck-title">A Deck · Promenade Deck</h2><p>Explore the 1911 layout, then walk the interpreted Grand Staircase between A and B Decks.</p></div>
-    <div class="historical-label">Preliminary historical trace · 1911</div>
+    <div><h2 id="deck-title">A Deck · Promenade Deck</h2><p>Explore the 1911 shared design or the separate 1912 evidence study. Walk the interpreted Grand Staircase between A, B and C Decks.</p></div>
+    <div class="historical-label" id="historical-status">Preliminary historical trace · 1911</div>
   </section>
   <div class="workspace">
     <section class="view-card">
@@ -30,10 +30,12 @@
     <aside class="side">
       <section class="panel">
         <div class="section-head"><h2>Viewpoints</h2><button id="reset" class="small">Reset</button></div>
-        <label class="field">Deck<select id="deck"><option value="a">A Deck</option><option value="b">B Deck · central bridge</option></select></label>
+        <label class="field">Historical model<select id="revision"><option value="1911">1911 shared design</option><option value="1912-study">1912 evidence study</option></select></label>
+        <label class="field">Deck<select id="deck"><option value="a">A Deck</option><option value="b">B Deck · central bridge</option><option value="c">C Deck · forward accommodation</option></select></label>
         <label class="field">Jump to location<select id="station"></select></label>
         <label class="field">Rendering<select id="mode"><option value="hidden">Hidden line</option><option value="wireframe">Wireframe</option></select></label>
         <button id="stair-access" class="primary" disabled>Enter Grand Staircase</button>
+        <button id="stair-secondary" class="small" disabled hidden>Second stair route</button>
         <p class="hint" id="stair-info">Choose the Grand Staircase landing viewpoint or walk to the marked access point.</p>
         <label class="check-field"><input id="hatch" type="checkbox"> Panel hatching</label>
       </section>
@@ -54,10 +56,18 @@
     <div class="plan-scroll"><canvas id="plan" aria-label="Deck plan showing the walls, blocked spaces, door gaps and current position"></canvas></div>
     <div class="legend"><span><i class="wall-key"></i> Walls / rails</span><span><i class="blocked-key"></i> Blocked spaces</span><span><i class="drawn-key"></i> Door symbol discernible</span><span><i class="inferred-key"></i> Interpreted opening</span><span><i class="position-key"></i> Observer</span><span><i class="stairs-key"></i> Stair access</span><span><i class="comparison-key"></i> Archival comparison</span></div>
   </section>
+  <section class="panel deck-plan">
+    <div class="section-head"><h2>Longitudinal section</h2><span class="plan-direction">Stern ← · → Bow</span></div>
+    <label class="field">Section extent<select id="section-focus"><option value="full">Full modelled length</option><option value="staircase">Grand Staircase detail</option></select></label>
+    <label class="field section-cut">Transverse cut <output id="section-label">Centreline</output><input type="range" id="section-cut" min="-12" max="12" step=".5" value="0"></label>
+    <div class="plan-scroll"><canvas id="section" aria-label="Longitudinal section through A, B and forward C Deck with current observer and projected staircase guides"></canvas></div>
+    <div class="legend"><span>A (upper) · B (middle) · C (lower)</span><span><i class="position-key"></i> Observer projected onto section</span><span><i class="comparison-key"></i> Projected staircase guides</span></div>
+    <p class="hint">Uniform horizontal and vertical scale. C Deck is shown only in the modelled forward slice; the 1911 elevations remain nominal in both studies.</p>
+  </section>
   <section class="export-panel">
-    <div class="export-title"><h2>Pen plot export</h2><p>Export the current perspective or current deck plan.</p></div>
+    <div class="export-title"><h2>Pen plot export</h2><p>Export the current perspective, deck plan or longitudinal section.</p></div>
     <div class="export-controls">
-      <label class="field">Drawing<select id="export-kind"><option value="perspective">Perspective</option><option value="plan">Deck plan</option></select></label>
+      <label class="field">Drawing<select id="export-kind"><option value="perspective">Perspective</option><option value="plan">Deck plan</option><option value="section">Longitudinal section</option></select></label>
       <label class="field">Paper<select id="paper"><option>A4</option><option>A5</option><option>A6</option><option>Postcard</option></select></label>
       <label class="field">Orientation<select id="orientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
       <label class="field">Margin (mm)<input id="margin" type="number" min="0" max="30" value="8" step="1"></label>
@@ -66,8 +76,8 @@
     </div>
     <div class="export-right"><div id="export-stats" role="status">—</div><button id="export" class="primary">Export SVG</button></div>
   </section>
-  <div class="model-note"><strong>Historical limits:</strong> Hand-traced from <a href="https://archive.org/details/the_shipbuilder_special_numbers_images_201909">The Shipbuilder, June 1911, Plates III–IV</a>, depicting the shared Olympic/Titanic design. B Deck excludes the detached poop and forecastle; cabin/service bands are blocked. Door widths, 1911 B Deck window bays, panelling and the guided staircase are interpreted. The 1912 enclosed A promenade and revised B accommodation are comparison markers only. No exact as-fitted reconstruction or furniture. <a href="https://github.com/GWB2025/perspective-plot-studio/tree/main/reference/titanic">Sources and validation</a>.</div>
-  <footer><a href="./titanic.html">Back to Titanic World</a><span>Historical geometry: 1911, archival comparison only for 1912.</span></footer>
+  <div class="model-note"><strong>Historical limits:</strong> Hand-traced from <a href="https://archive.org/details/the_shipbuilder_special_numbers_images_201909">The Shipbuilder, June 1911, Plates III–IV</a>, depicting the shared Olympic/Titanic design. B Deck excludes the detached poop and forecastle; cabin/service bands are blocked. C Deck is a forward accommodation slice; unmodelled rooms are blocked. Door widths, panelling, furniture positions and stairs are interpreted. The 1912 evidence study models a reported 192-foot A Deck screen and indicative B Deck accommodation extensions, not a verified as-fitted reconstruction. <a href="https://github.com/GWB2025/perspective-plot-studio/tree/main/reference/titanic">Sources and validation</a>.</div>
+  <footer><a href="./titanic.html">Back to Titanic World</a><span>Historical geometry: 1911 trace and a separately labelled 1912 evidence study.</span></footer>
 </main>
 </body>
 </html>
