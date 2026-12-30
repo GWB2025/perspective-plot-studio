@@ -124,7 +124,7 @@ export function enterGrandStair(state){
  if(!canEnterGrandStair(state))return null;
  const distance=state.deck==='a'?0:GRAND_STAIR.length,direction=state.deck==='a'?1:-1;
  const p=stairPosition(GRAND_STAIR,distance);
- return {kind:'stair',distance,direction,yaw:p.yaw+(direction<0?Math.PI:0),pitch:0};
+ return {kind:'stair',distance,direction,yaw:p.yaw+(direction<0?Math.PI:0),pitch:direction>0?-.5:.15};
 }
 export function moveGrandStair(state,delta){
  if(state.kind!=='stair')throw new RangeError('Not on staircase');

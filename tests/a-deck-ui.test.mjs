@@ -1,17 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {A_DECK_STATIONS} from '../src/titanic-a-deck.mjs';
+import {DECKS} from '../src/titanic-decks.mjs';
 
 test('historical A Deck controller starts, navigates and exports both views',async()=>{
   const html=readFileSync(new URL('../a-deck.html',import.meta.url),'utf8');
   const el=new Map(),callbacks=[],downloads=[];
-  const drawing={fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},closePath(){},fill(){},arc(){}};
+  const drawing={fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},closePath(){},fill(){},arc(){},setLineDash(){}};
   class Element{
     constructor(id=''){Object.assign(this,{id,value:'',textContent:'',children:[],listeners:{},dataset:{}});}
     addEventListener(type,fn){this.listeners[type]=fn;}
     trigger(type,args={}){this.listeners[type]?.({target:this,preventDefault(){},...args});}
     append(e){this.children.push(e);}
+    replaceChildren(){this.children=[];}
     getBoundingClientRect(){return this.id==='plan'?{width:1000,height:200}:{width:800,height:500};}
     getContext(){return drawing;}
     focus(){}
@@ -20,7 +21,7 @@ test('historical A Deck controller starts, navigates and exports both views',asy
   }
   for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))el.set(id,new Element(id));
   const $=id=>el.get(id);
-  for(const [id,v] of Object.entries({station:'aft-promenade',mode:'hidden',paper:'A4',orientation:'landscape',margin:'8',nib:'.36','export-kind':'perspective'}))$(id).value=v;
+  for(const [id,v] of Object.entries({deck:'a',weight:'uniform',station:'aft-promenade',mode:'hidden',paper:'A4',orientation:'landscape',margin:'8',nib:'.36','export-kind':'perspective'}))$(id).value=v;
   const buttons=['w','s','a','d','arrowleft','arrowright','arrowup','arrowdown'].map(k=>Object.assign(new Element(),{dataset:{key:k}}));
   const oldTimeout=globalThis.setTimeout;
   Object.assign(globalThis,{document:{getElementById:$,querySelectorAll:()=>buttons,createElement:()=>new Element(),addEventListener(){}},
@@ -30,7 +31,7 @@ test('historical A Deck controller starts, navigates and exports both views',asy
     await import('../src/a-deck-app.mjs');
     frame(0);
     assert.equal($('station').value,'smoking');
-    assert.equal($('station').children.length,A_DECK_STATIONS.length);
+    assert.equal($('station').children.length,DECKS.a.stations.length);
     assert.ok(Number($('segments').textContent)>0);
     const before=$('position-stat').textContent;
     $('view').trigger('keydown',{key:'w'});frame(50);frame(100);frame(150);
@@ -43,6 +44,21 @@ test('historical A Deck controller starts, navigates and exports both views',asy
     assert.match($('export-stats').textContent,/paths/);
     $('export').trigger('click');
     assert.deepEqual(downloads,['titanic-1911-a-deck-perspective-a4.svg','titanic-1911-a-deck-plan-a4.svg']);
+    $('deck').value='b';$('deck').trigger('change');frame(350);
+    assert.equal($('station').children.length,DECKS.b.stations.length);
+    assert.match($('deck-title').textContent,/B Deck/);
+    $('station').value='stairfoot';$('station').trigger('change');frame(400);
+    assert.equal($('stair-access').disabled,false);
+    $('stair-access').trigger('click');frame(450);
+    assert.match($('deck-title').textContent,/Grand Staircase/);
+    assert.equal($('export-kind').value,'perspective');
+    $('view').trigger('keydown',{key:'w'});
+    for(let i=1;i<=250;i++)frame(450+i*50);
+    $('view').trigger('keyup',{key:'w'});frame(13000);
+    assert.equal($('deck').value,'a');
+    assert.match($('deck-title').textContent,/A Deck/);
+    $('export-kind').value='plan';$('export-kind').trigger('change');$('export').trigger('click');
+    assert.equal(downloads.at(-1),'titanic-1911-a-deck-plan-a4.svg');
   }finally{
     for(const k of ['document','window','location','ResizeObserver','devicePixelRatio','requestAnimationFrame'])delete globalThis[k];
     globalThis.setTimeout=oldTimeout;

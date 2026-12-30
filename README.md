@@ -2,7 +2,7 @@
 
 A small, dependency-free browser application for walking through original
 architectural worlds and turning the current perspective into pen-plotter
-drawings. Version 0.4.0.
+drawings. Version 0.5.0.
 
 ## Run
 
@@ -20,7 +20,7 @@ supports the required ES modules and Canvas APIs. Do not open index.html directl
 from Finder: the browser may block local module imports. No npm install is
 required for the application.
 
-## Titanic World (v0.4)
+## Titanic World (v0.5)
  
 Open **Titanic World** from the Studio header, or visit [the demonstration](https://gwb2025.github.io/perspective-plot-studio/titanic.html) when Pages is deployed. The exterior is an original procedural 3D mesh in metres, with hull stations, stepped superstructure, four raked funnels, masts, lifeboats and aperture linework. Main dimensions are based on the [Titanic International Society's fact sheet](https://titanicinternationalsociety.org/wp-content/uploads/2020/02/titanic-fact-sheet.pdf): overall length 882 ft 9 in (269.06 m), beam 92 ft 6 in (28.194 m), keel to funnel top 175 ft (53.34 m).
 
@@ -41,7 +41,55 @@ Open **Titanic World** from the Studio header, or visit [the demonstration](http
   A4 samples are provided, plus [A Deck](examples/titanic-deck-a.json) and
   [D Deck](examples/titanic-deck-d.json) JSON.
 
-### Walkable historical A Deck (new in v0.4)
+### Connected historical decks (new in v0.5)
+
+Open [Historical A & B Decks](https://gwb2025.github.io/perspective-plot-studio/a-deck.html).
+Select A or B and a named viewpoint. B Deck is the central bridge portion of
+Plate IV, not the disconnected poop/forecastle. Its 52 wall segments, 19
+nominal openings and 33 blocked areas represent the principal 1911 public
+spaces, service casings, cabin bands and promenades. There are 22 viewpoints
+across both decks, including the two staircase landings.
+
+B is locally registered to A by common fore/aft staircase controls. Their
+alignment is provisional and not a change to the v0.3 outline survey. The
+forward A–B Grand Staircase has a 2.934 m nominal drop, two flights (nine
+estimated risers each), a turning platform, treads, railings and balusters.
+Choose **Grand Staircase · A landing** or **B landing**, click the enabled
+stair access button and hold W / the forward touch arrow. S reverses movement.
+The camera follows the actual 3D connector continuously; lateral navigation
+is constrained to its walk line. At the other landing normal collision-aware
+walking resumes. All other stairs and lift shafts remain blocked.
+
+The view includes estimated door lintels, window apertures on B's
+documented promenade screens, stair columns and public-room panelling.
+Enable panel hatching for more plot detail. Single-pen export remains the
+default; architectural stroke grouping is optional. Physical line width
+requires the relevant nib(s), not simply SVG stroke-width settings.
+
+**Independent archive comparison:** NARA 5722336, a court record labelled
+S.S. TITANIC, is catalogued 1912 (scan metadata circa 1910). The original
+33.2 MiB image was acquired and checksummed. It shows revised A/B
+arrangements, including the enclosed forward A promenade and private
+promenades on B. Toggle the comparison markers on the map. They are
+indicative, not model input or plot geometry. Two fit points per deck and
+four independent controls per deck produce RMS check errors of 1.61 m
+(A) and 1.87 m (B); not adequate for an engineering survey or 1912 as-fitted
+certification. The digital record is marked US public domain, with other
+jurisdictions not established here, so the original scan is retained privately
+and only factual registration measurements published. See
+[v0.5 source and validation record](reference/titanic/v0.5-validation.md).
+
+Try the new SVG samples:
+[B Deck plan](examples/titanic-1911-b-deck-plan.svg),
+[B restaurant](examples/titanic-1911-b-deck-restaurant.svg),
+[B promenade](examples/titanic-1911-b-deck-promenade.svg),
+[A lounge panelling](examples/titanic-1911-a-deck-lounge-detail.svg),
+[Grand Staircase](examples/titanic-1911-grand-staircase.svg).
+The 1911 baseline is deliberately retained; the revised 1912 B Deck layout
+has **not** been adopted, and no actual Titanic stair detail or furniture
+is claimed. Original v0.4 plan and perspective examples remain available.
+
+### Walkable historical A Deck (v0.4 baseline)
 
 Open [Historical A Deck · 1911](https://gwb2025.github.io/perspective-plot-studio/a-deck.html)
 from the Go inside panel. This is the first source-traced walkable interior:
@@ -64,7 +112,7 @@ and orthographic plan export at physical paper size. Ready-to-plot A4 samples:
 This is an interpretation of the 1911 shared design, **not a verified April
 1912 as-fitted model**. Cabin subdivisions, door widths and wall heights are
 approximate; the forward promenade enclosure specific to Titanic in 1912 is
-not represented. Staircases are barriers, not inter-deck connectors. Furniture,
+not represented. In the v0.4 baseline, staircases are barriers; the v0.5 historical walkthrough now adds one guided forward A–B connector. Furniture,
 windows, deck sheer, camber and fine architectural details are not represented.
 The [validation record](reference/titanic/a-deck-validation.md) separates
 evidence, estimates and known omissions. The earlier illustrative models and
@@ -161,7 +209,11 @@ A Rust/WASM core remains an option if profiling identifies a need.
 - `src/titanic-survey-data.mjs` / `src/titanic-survey.mjs`: source-traced survey control points, calibration, validation and linework.
 - `src/interior-geometry.mjs`: arbitrary-angle wall paths, gap compilation, swept-disc collision and polygon barriers.
 - `src/titanic-a-deck-data.mjs` / `src/titanic-a-deck.mjs`: hand-traced Plate III wall paths, source evidence, metric model, viewpoint stations, plan projection and provenance-aware SVGs.
-- `src/a-deck-app.mjs`: historical A Deck browser controller, continuous walking, plan and perspective exports.
+- `src/registration.mjs`: metric similarity registration and independent residuals.
+- `src/staircase.mjs`: vertical connector, physical treads/risers and guided bidirectional movement.
+- `src/titanic-b-deck-data.mjs` / `src/titanic-decks.mjs`: B Deck source trace, shared registration, A/B staircase, archival comparisons and exports.
+- `src/architectural-detail.mjs`: actual window apertures, panel geometry, hatch strokes and lintels.
+- `src/a-deck-app.mjs`: historical A/B browser controller, continuous level/stair walking, plan and perspective exports.
 - `tests/titanic-survey.test.mjs`: calibration, provenance, levels, bounds, selection and physical SVG output.
 - `tests/titanic.test.mjs`: test-first hull dimensions, triangulation, camera aim,
   clipping, occlusion, SVG output and interior coverage/collision.
@@ -184,7 +236,7 @@ npm test
 npm run example
 ```
 
-62 unit/integration tests currently cover the mathematical components,
+74 unit/integration tests currently cover the mathematical components,
 two original environments, Titanic exterior and both partial decks, a range of headings and pitches, navigation,
 historical A Deck door/route collision and browser-controller tests,
 and physical SVG exports. The example command regenerates the JSON and SVG
@@ -194,14 +246,11 @@ files deterministically. GitHub Actions runs the regression suite.
 
 This is a first prototype, not a full 3D game engine. Original walkable interior geometry is
 rectilinear 2.5D (one floor and ceiling per cell). The historical A Deck engine
-adds arbitrary-angle walls on a single flat level, but not curved walls,
-stacked rooms or textures. The exterior uses unrestricted
+adds arbitrary-angle walls, two flat nominal levels and a guided vertical connector, but not general-purpose multi-floor navigation, curved walls or textures. The exterior uses unrestricted
 triangles and explicit feature edges, but is not a walkable 3D mesh. There is no direct USB plotter
 control; SVG Plotter TA4 performs hardware communication. Browser responsiveness
 and physical plotting should be validated on the target Mac/iPad and T-A4.
-Next steps: verify 1912 changes (especially the promenade enclosure), refine
-room openings and cabin partitions, add historical features and a second
-registered deck, then implement physical staircase connections. A visual plan
+Next steps: validate the archival drawing revision and improve frame-control registration, build Titanic-specific A/B arrangements, refine room openings and fit-out, add C Deck and an independently measured branching stair connector. A visual plan
 editor, saved camera views, hatching and plot-path ordering remain useful.
 
 ## Acknowledgements

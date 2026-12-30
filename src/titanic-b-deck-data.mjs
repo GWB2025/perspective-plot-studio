@@ -64,7 +64,7 @@ rect('forward-end','Forward central cabins',1501,156,1528,201,2.65,'cabins');
 // Detail lines of the perimeter screen(s) will be rendered separately.
 station('second-promenade','Second-class promenade',[485,104],[625,104]);
 station('second-smoking','Second Class Smoking Room',[485,181],[516,181]);
-station('restaurant','Restaurant (1911 arrangement)',[615,179],[650,179]);
+station('restaurant','Restaurant (1911 arrangement)',[615,179],[615,124]);
 station('aft-first-promenade','Aft first-class promenade',[735,99],[1000,96]);
 station('first-corridor','First-class cabin corridor',[980,154.8],[1110,154.8]);
 station('first-entrance','Forward first-class entrance',[1224,176],[1240,178]);

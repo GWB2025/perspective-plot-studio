@@ -50,3 +50,19 @@ for(const [name,lines,aspect] of [
   await writeFile(new URL('titanic-1911-a-deck-'+name+'.svg',folder),result.svg);
   console.log('A Deck '+name+': '+result.segments+' paths, '+result.lengthMm.toFixed(1)+' mm pen-down travel');
 }
+
+// v0.5 samples: registered B Deck plan, decorated public spaces and stairs.
+// Existing v0.4 sample bytes remain unchanged.
+const {DECKS,stationState,enterGrandStair,moveGrandStair,worldScene,worldCamera,exportTitanicInteriorSVG}=await import('../src/titanic-decks.mjs');
+const bPlan=planProjection(DECKS.b.model);
+let stair=enterGrandStair(stationState('a','stairhead'));
+stair=moveGrandStair(stair,.8);stair.pitch=-.65;
+const plotStyles={structure:.46,detail:.33,hatch:.22};
+for(const [name,selection,kind,lines,aspect,styles] of [
+ ['b-deck-plan','b','plan',bPlan.lines,bPlan.aspect,null],
+ ...[['b-deck-restaurant','b',stationState('b','restaurant')],['b-deck-promenade','b',stationState('b','forward-promenade')],['a-deck-lounge-detail','a',stationState('a','lounge')],['grand-staircase','stair',stair]].map(([name,id,state])=>[name,id,'perspective',renderScene(worldScene(state,{hatch:true}),worldCamera(state),{fov:65,aspect:1.6,far:300}),1.6,plotStyles])
+]){
+ const out=exportTitanicInteriorSVG(lines,{...aDeckSettings,aspect,strokeStyles:styles},selection,kind);
+ await writeFile(new URL('titanic-1911-'+name+'.svg',folder),out.svg);
+ console.log('v0.5 '+name+': '+out.segments+' paths, '+out.lengthMm.toFixed(1)+' mm pen-down travel');
+}

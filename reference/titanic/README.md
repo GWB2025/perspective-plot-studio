@@ -103,3 +103,13 @@ transcription and 1912 comparison. Catalogue records at the Steamship
 Historical Society of America and Royal Museums Greenwich identify 1912
 passenger plans; both are reference-only pending verification of reuse rights
 and structural precision. Neither was traced into the published model.
+
+## v0.5: registered decks and independent archive comparison
+
+The [new validation record](v0.5-validation.md) documents the acquired NARA
+court-record drawing 5722336, its provenance, digest, control points and
+independent residuals. It is a comparison source only, not geometry or
+bundled imagery. The new B Deck trace uses the 1911 *Shipbuilder* Plate IV,
+and the provisional A–B stair is a separately identified engineering
+interpretation. No response to the 29 December archive enquiry was found
+at the time of release.

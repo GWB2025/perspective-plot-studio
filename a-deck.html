@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A Deck · Titanic World</title>
-<meta name="description" content="Walk the 1911 historical A Deck trace and export perspective and plan pen plots.">
+<title>Historical interiors · Titanic World</title>
+<meta name="description" content="Walk the 1911 historical A and B Deck traces and export perspective and plan pen plots.">
 <link rel="stylesheet" href="./style.css?v=0.4.0">
 <link rel="stylesheet" href="./titanic.css?v=0.4.0">
 <link rel="stylesheet" href="./a-deck.css?v=0.4.0">
@@ -12,27 +12,30 @@
 </head>
 <body>
 <header>
-  <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div><div><h1>Titanic World · A Deck</h1><p>Perspective Plot Studio</p></div></div>
-  <div class="top-actions"><a class="studio-link" href="./titanic.html">Titanic World</a><span class="version">v0.4.0</span></div>
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div><div><h1>Titanic World · Historical interiors</h1><p>Perspective Plot Studio</p></div></div>
+  <div class="top-actions"><a class="studio-link" href="./titanic.html">Titanic World</a><span class="version">v0.5.0</span></div>
 </header>
 <main>
   <section class="ship-intro">
-    <div><h2>Promenade Deck</h2><p>Walk the first-class public rooms and passages of the 1911 plan.</p></div>
+    <div><h2 id="deck-title">A Deck · Promenade Deck</h2><p>Explore the 1911 layout, then walk the interpreted Grand Staircase between A and B Decks.</p></div>
     <div class="historical-label">Preliminary historical trace · 1911</div>
   </section>
   <div class="workspace">
     <section class="view-card">
-      <div class="view-header"><h2 id="station-name">Aft promenade</h2><span>Eye level · 1.65 m</span></div>
+      <div class="view-header"><h2 id="station-name">Aft promenade</h2><span id="level-label">Eye level · 1.65 m</span></div>
       <div id="view-wrap"><canvas id="view" tabindex="0" aria-label="First-person perspective. W A S D to walk, arrows to look, or drag to look."></canvas></div>
       <div class="view-caption"><span>Drag to look · W A S D to walk · Arrow keys to turn and tilt</span><span id="render-time"></span></div>
-      <div class="telemetry"><div><span>Position (X, Z)</span><strong id="position-stat">—</strong></div><div><span>Heading from bow</span><strong id="heading-stat">—</strong></div><div><span>Visible segments</span><strong id="segments">—</strong></div><div><span>Movement</span><strong id="movement-stat">Ready</strong></div></div>
+      <div class="telemetry"><div><span>Position (X, Z)</span><strong id="position-stat">—</strong></div><div><span>Eye elevation</span><strong id="elevation-stat">—</strong></div><div><span>Heading from bow</span><strong id="heading-stat">—</strong></div><div><span>Visible segments</span><strong id="segments">—</strong></div><div><span>Movement</span><strong id="movement-stat">Ready</strong></div></div>
     </section>
     <aside class="side">
       <section class="panel">
         <div class="section-head"><h2>Viewpoints</h2><button id="reset" class="small">Reset</button></div>
+        <label class="field">Deck<select id="deck"><option value="a">A Deck</option><option value="b">B Deck · central bridge</option></select></label>
         <label class="field">Jump to location<select id="station"></select></label>
         <label class="field">Rendering<select id="mode"><option value="hidden">Hidden line</option><option value="wireframe">Wireframe</option></select></label>
-        <p class="hint">Choose a location, then explore on foot. Staircases and service spaces are currently barriers.</p>
+        <button id="stair-access" class="primary" disabled>Enter Grand Staircase</button>
+        <p class="hint" id="stair-info">Choose the Grand Staircase landing viewpoint or walk to the marked access point.</p>
+        <label class="check-field"><input id="hatch" type="checkbox"> Panel hatching</label>
       </section>
       <section class="panel">
         <div class="section-head"><h2>Navigation</h2><button id="level" class="small">Level gaze</button></div>
@@ -46,23 +49,25 @@
     </aside>
   </div>
   <section class="panel deck-plan">
-    <div class="section-head"><h2>A Deck plan</h2><span class="plan-direction">Stern ← · → Bow</span></div>
-    <div class="plan-scroll"><canvas id="plan" aria-label="A Deck plan showing the walls, blocked spaces, door gaps and current position"></canvas></div>
-    <div class="legend"><span><i class="wall-key"></i> Walls / rails</span><span><i class="blocked-key"></i> Blocked spaces</span><span><i class="drawn-key"></i> Door symbol discernible</span><span><i class="inferred-key"></i> Interpreted opening</span><span><i class="position-key"></i> Observer</span></div>
+    <div class="section-head"><h2 id="plan-title">A Deck plan</h2><span class="plan-direction">Stern ← · → Bow</span></div>
+    <label class="check-field compare-toggle"><input id="comparison" type="checkbox"> Show archive comparison markers (not navigable)</label>
+    <div class="plan-scroll"><canvas id="plan" aria-label="Deck plan showing the walls, blocked spaces, door gaps and current position"></canvas></div>
+    <div class="legend"><span><i class="wall-key"></i> Walls / rails</span><span><i class="blocked-key"></i> Blocked spaces</span><span><i class="drawn-key"></i> Door symbol discernible</span><span><i class="inferred-key"></i> Interpreted opening</span><span><i class="position-key"></i> Observer</span><span><i class="stairs-key"></i> Stair access</span><span><i class="comparison-key"></i> Archival comparison</span></div>
   </section>
   <section class="export-panel">
-    <div class="export-title"><h2>Pen plot export</h2><p>Export the current perspective or complete A Deck plan.</p></div>
+    <div class="export-title"><h2>Pen plot export</h2><p>Export the current perspective or current deck plan.</p></div>
     <div class="export-controls">
       <label class="field">Drawing<select id="export-kind"><option value="perspective">Perspective</option><option value="plan">Deck plan</option></select></label>
       <label class="field">Paper<select id="paper"><option>A4</option><option>A5</option><option>A6</option><option>Postcard</option></select></label>
       <label class="field">Orientation<select id="orientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
       <label class="field">Margin (mm)<input id="margin" type="number" min="0" max="30" value="8" step="1"></label>
+      <label class="field">Line weight<select id="weight"><option value="uniform">Single pen</option><option value="architectural">Architectural strokes</option></select></label>
       <label class="field">Pen nib<select id="nib"><option value=".36">EF · 0.36 mm</option><option value=".46">F · 0.46 mm</option><option value=".56">M · 0.56 mm</option><option value=".675">B · 0.675 mm</option></select></label>
     </div>
     <div class="export-right"><div id="export-stats" role="status">—</div><button id="export" class="primary">Export SVG</button></div>
   </section>
-  <div class="model-note"><strong>Historical limits:</strong> Hand-traced from <a href="https://archive.org/details/the_shipbuilder_special_numbers_images_201909">The Shipbuilder, June 1911, Plate III</a>, depicting the shared Olympic/Titanic design. Door widths, some openings, cabin subdivisions, wall and rail heights are approximate. The 1912 forward promenade enclosure is not represented. No furnishings, details of windows, or vertical stair navigation yet. <a href="https://github.com/GWB2025/perspective-plot-studio/tree/main/reference/titanic">Sources and validation</a>.</div>
-  <footer><a href="./titanic.html">Back to Titanic World</a><span>Historical geometry: 1911, not verified April 1912.</span></footer>
+  <div class="model-note"><strong>Historical limits:</strong> Hand-traced from <a href="https://archive.org/details/the_shipbuilder_special_numbers_images_201909">The Shipbuilder, June 1911, Plates III–IV</a>, depicting the shared Olympic/Titanic design. B Deck excludes the detached poop and forecastle; cabin/service bands are blocked. Door widths, 1911 B Deck window bays, panelling and the guided staircase are interpreted. The 1912 enclosed A promenade and revised B accommodation are comparison markers only. No exact as-fitted reconstruction or furniture. <a href="https://github.com/GWB2025/perspective-plot-studio/tree/main/reference/titanic">Sources and validation</a>.</div>
+  <footer><a href="./titanic.html">Back to Titanic World</a><span>Historical geometry: 1911, archival comparison only for 1912.</span></footer>
 </main>
 </body>
 </html>
