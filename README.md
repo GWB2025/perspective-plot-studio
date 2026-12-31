@@ -2,7 +2,7 @@
 
 A small, dependency-free browser application for walking through original
 architectural worlds and turning the current perspective into pen-plotter
-drawings. Version 0.6.0.
+drawings. Version 0.7.0.
 
 ## Run
 
@@ -20,7 +20,7 @@ supports the required ES modules and Canvas APIs. Do not open index.html directl
 from Finder: the browser may block local module imports. No npm install is
 required for the application.
 
-## Titanic World (v0.6)
+## Titanic World (v0.7)
  
 Open **Titanic World** from the Studio header, or visit [the demonstration](https://gwb2025.github.io/perspective-plot-studio/titanic.html) when Pages is deployed. The exterior is an original procedural 3D mesh in metres, with hull stations, stepped superstructure, four raked funnels, masts, lifeboats and aperture linework. Main dimensions are based on the [Titanic International Society's fact sheet](https://titanicinternationalsociety.org/wp-content/uploads/2020/02/titanic-fact-sheet.pdf): overall length 882 ft 9 in (269.06 m), beam 92 ft 6 in (28.194 m), keel to funnel top 175 ft (53.34 m).
 
@@ -40,6 +40,57 @@ Open **Titanic World** from the Studio header, or visit [the demonstration](http
   [stern](examples/titanic-stern.svg), and [high view](examples/titanic-above.svg)
   A4 samples are provided, plus [A Deck](examples/titanic-deck-a.json) and
   [D Deck](examples/titanic-deck-d.json) JSON.
+
+### v0.7: full-length C study, D reception and dining, four connected decks
+
+Open [Historical interiors](https://gwb2025.github.io/perspective-plot-studio/a-deck.html).
+Select C or D Deck, or use the A–B–C–D interpreted Grand Staircase. C Deck now
+covers the continuous outline bow to stern, with sixteen viewpoints including
+the aft third-class rooms, second-class library and both wells. Unverified
+crew machinery, hatches and cabin/service groups are blocked. The forward
+well is accessible via its named viewpoint, not an invented door through
+the first-class house. This is a compartment-level study, not a complete
+cabin inventory or class-access simulation.
+
+D Deck covers the first-class dining/reception, entrance and adjacent cabin
+slice. The 1912 inquiry's central 10 ft 6 in separation from C is used for the
+new level. The earlier levels and plate geometry remain approximate.
+At C landing choose either B branch or descend to D; both directions work.
+
+The 1911 *Shipbuilder* Figure 76 (PDF page index 264) is an independently
+drawn room-scale plan, registered against Plate IV. It supplies 27 sampled
+table centres and shapes (23 dining, four reception), two inner aisle
+openings and four recessed bay dividers. Chair placements (105 sample
+chairs), dimensions, other furnishings, glazing patterns and stair detail
+are illustrative, not a claim to reconstruct all seats or historic ornament.
+The figure's caption calls the room C Deck but the matching casing and
+stair geometry and report place these rooms on Saloon Deck D.
+
+C and D alignment now uses six and four fit controls respectively, with
+held-out checks. C's held-out RMS improved from 0.728 m to 0.681 m; D's is
+1.115 m. These are visual checks within a single contemporary publication,
+not independent 1912 survey data. Full-outline scale discrepancies are
+documented rather than hidden. Both historical variants share the new C/D
+studies; 1912 A/B modifications remain separately labelled.
+
+Try the new plots:
+- [C Deck plan](examples/titanic-v07-c-deck-plan.svg),
+  [library](examples/titanic-v07-c-library.svg),
+  [forward well](examples/titanic-v07-c-forward-well.svg),
+  [aft well](examples/titanic-v07-c-aft-well.svg),
+  [C cabin](examples/titanic-v07-c-cabin.svg)
+- [D Deck plan](examples/titanic-v07-d-deck-plan.svg),
+  [reception](examples/titanic-v07-d-reception.svg),
+  [dining saloon](examples/titanic-v07-d-dining.svg),
+  [D cabin](examples/titanic-v07-d-cabin.svg),
+  [C–D stairs](examples/titanic-v07-cd-staircase.svg)
+- [Full section](examples/titanic-v07-section-full.svg),
+  [staircase section](examples/titanic-v07-section-staircase.svg),
+  [dining section](examples/titanic-v07-section-dining.svg)
+
+See the [v0.7 source and validation record](reference/titanic/v0.7-validation.md)
+for trace decisions, registration results, dimensional comparisons,
+licensing enquiry and software verification.
 
 ### v0.6: C Deck, branching Grand Staircase and the 1912 evidence study
 

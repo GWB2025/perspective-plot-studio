@@ -1,6 +1,6 @@
 {
   "catalogueVersion": 1,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "sources": [
     {
       "id": "SB1911",
@@ -71,7 +71,17 @@
           ]
         }
       ],
-      "credit": "The Shipbuilder Press / Gilbert-Wood Press, 1911; digitised copy from the collection of João Gonçalves, via Internet Archive."
+      "credit": "The Shipbuilder Press / Gilbert-Wood Press, 1911; digitised copy from the collection of João Gonçalves, via Internet Archive.",
+      "figures": [
+        {
+          "id": "SB1911-F76",
+          "figure": 76,
+          "pdfPage": 264,
+          "renderScale": "3 pixels per PDF point (1452 x 2016)",
+          "coverage": "First-class dining saloon and reception room; table-centre and interior partition reference",
+          "note": "Original caption calls the room C Deck; geometry aligns with Plate IV Saloon Deck D and the 1912 report. Shared design, not an authenticated seating schedule."
+        }
+      ]
     },
     {
       "id": "ENG1911",
@@ -174,7 +184,8 @@
       "candidateCatalogueNumbers": [
         "HOYFM.2010.73.192"
       ],
-      "licensing": "https://www.nationalmuseumsni.org/print-sales-licensing"
+      "licensing": "https://www.nationalmuseumsni.org/print-sales-licensing",
+      "latestCheck": "2026-12-31: no reply granting reuse rights found; no charges authorised."
     },
     {
       "id": "NARA",
@@ -189,10 +200,10 @@
       "id": "RMG1912",
       "title": "First Class accommodation plan (20 March 1912)",
       "source": "https://www.rmg.co.uk/collections/archive/rmgc-object-484148",
-      "status": "identified-not-acquired",
+      "status": "identified-not-acquired; digital copy and rights enquiry sent 2026-12-31",
       "rights": "Reuse terms to be checked",
       "publicGeometry": false,
-      "historicalScope": "Titanic-specific first-class accommodation plan dated 20 March 1912; LMQ/1/14/23"
+      "historicalScope": "Titanic-specific first-class accommodation plan described as dated 20 March 1912; LMQ/1/14/23. Whether this is original or reproduction date, C/D coverage and legal reuse status requested."
     },
     {
       "id": "BEVERIDGE",
@@ -282,8 +293,9 @@
       "status": "consulted-online",
       "rights": "Historical government record; factual dimensions and descriptions only, no scan or text reproduced",
       "publicGeometry": false,
-      "historicalScope": "Printed pp. 17–18; A Deck 192 ft steel weather screens on both sides; A–B and B–C 9 ft; B Deck altered accommodation, restaurant reception/pantry; C Deck continuous, first-class staterooms and enquiry/purser offices.",
-      "credit": "British Wreck Commissioner’s Inquiry (1912), U.S. Government Publishing Office, GovInfo"
+      "historicalScope": "Printed pp. 17–18; A Deck 192 ft steel weather screens on both sides; A–B and B–C 9 ft; B Deck altered accommodation, restaurant reception/pantry; C Deck continuous, first-class staterooms and enquiry/purser offices. D Deck central height below C 10 ft 6 in; dining saloon 112 ft and reception plus stairs 83 ft; D Deck end sheer varies. Facts checked against official historical report; no exact seating schedule.",
+      "credit": "British Wreck Commissioner’s Inquiry (1912), U.S. Government Publishing Office, GovInfo",
+      "secondaryAccess": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php"
     },
     {
       "id": "SB1911TEXT",
@@ -293,8 +305,24 @@
       "status": "consulted-online",
       "rights": "Historical textual facts only; modern transcription not redistributed",
       "publicGeometry": false,
-      "historicalScope": "Period public-room, passenger accommodation and fixture descriptions. Factual context for types of fittings; exact positions not specified.",
+      "historicalScope": "Period public-room, passenger accommodation and fixture descriptions. Factual context for types of fittings; exact positions not specified. Detailed first-class saloon (114 ft in 1911 description), small tables, recessed bays, leaded glazing and moulded ceiling; reception furnishing context. The original Figure 76 in the acquired book is registered and sampled separately.",
       "credit": "The Shipbuilder, 1911; online transcription at Encyclopedia Titanica."
+    },
+    {
+      "id": "SB1911-F76",
+      "title": "Plan of First-class Dining Saloon and Reception Room, The Shipbuilder Fig. 76",
+      "date": "1911-06",
+      "source": "https://archive.org/details/the_shipbuilder_special_numbers_images_201909",
+      "parentSourceId": "SB1911",
+      "file": "shipbuilder.pdf",
+      "pdfPage": 264,
+      "figure": 76,
+      "status": "acquired as part of previously checksummed public-domain book; inspected and registered",
+      "rights": "Public Domain Mark 1.0 (archive item declaration); original 1911 figure, not a modern redrawing. Only measured vector data incorporated.",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "publicGeometry": true,
+      "historicalScope": "Original caption labels C Deck; reception/saloon casing, staircase and partition positions corroborate Plate IV D Deck. Sample 27 visible table centres, shapes and approximate bay dividers; chairs, heights, dimensions and omitted furniture are interpreted. Not verified as fitted 1912.",
+      "credit": "The Shipbuilder Press / Gilbert-Wood Press, 1911; digitised copy from the collection of João Gonçalves, via Internet Archive."
     }
   ]
 }

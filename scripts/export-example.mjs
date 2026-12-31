@@ -84,3 +84,25 @@ for(const [name,selection,kind,lines,aspect,revision] of samples){
  await writeFile(new URL('titanic-v06-'+name+'.svg',folder),out.svg);
  console.log('v0.6 '+name+': '+out.segments+' paths, '+out.lengthMm.toFixed(1)+' mm pen-down travel');
 }
+
+// v0.7 preserves all earlier samples and adds independently named C/D plots.
+const V7=await import('../src/titanic-world-v7.mjs');
+let cd=V7.enterGrandStair(V7.stationState('c','stairfoot-c'),'cd');
+cd=V7.moveGrandStair(cd,.85);cd.pitch=-.55;
+const plansV7=['c','d'].map(id=>{const p=V7.planProjection(V7.DECKS[id].model);return [id+'-deck-plan',id,'plan',p.lines,p.aspect,undefined];});
+const sectionsV7=['full','staircase','dining'].map(focus=>{const p=V7.sectionProjection(0,'1911',focus);return ['section-'+focus,'all','section',p.lines,p.aspect,p];});
+const viewsV7=[
+ ['c-library','c',V7.stationState('c','library')],
+ ['c-forward-well','c',V7.stationState('c','forward-well')],
+ ['c-aft-well','c',V7.stationState('c','aft-well')],
+ ['c-cabin','c',V7.stationState('c','cabin-aft')],
+ ['d-reception','d',V7.stationState('d','reception')],
+ ['d-dining','d',V7.stationState('d','dining')],
+ ['d-cabin','d',V7.stationState('d','cabin')],
+ ['cd-staircase','stair',cd]
+].map(([name,id,state])=>[name,id,'perspective',renderScene(V7.worldScene(state),V7.worldCamera(state),{fov:65,aspect:1.6,far:300}),1.6,undefined]);
+for(const [name,selection,kind,lines,aspect,sectionInfo] of [...plansV7,...sectionsV7,...viewsV7]){
+ const out=V7.exportTitanicInteriorSVG(lines,{...aDeckSettings,aspect,sectionInfo},selection,kind);
+ await writeFile(new URL('titanic-v07-'+name+'.svg',folder),out.svg);
+ console.log('v0.7 '+name+': '+out.segments+' paths, '+out.lengthMm.toFixed(1)+' mm pen-down travel');
+}

@@ -2,13 +2,13 @@
 // reproducible v0.6 models and examples.
 import * as V6 from './titanic-world-v6.mjs';
 import {C_DECK,D_DECK,C_LANDING,D_LANDING} from './titanic-deck-data-v7.mjs';
-import {REGISTRATION,cDeckPoint,dDeckPoint} from './titanic-registration-v7.mjs';
+import {REGISTRATION,FIG76,cDeckPoint,dDeckPoint} from './titanic-registration-v7.mjs';
 import {EYE_HEIGHT,planProjection as legacyPlan} from './titanic-a-deck.mjs';
 import {buildInteriorScene} from './interior-geometry.mjs';
 import {wallPanelling,doorLintels} from './architectural-detail.mjs';
 import {makeStaircase,stairPosition,advanceStair,stairScene} from './staircase.mjs';
 import {exportSVG} from './export.mjs';
-export {REGISTRATION,cDeckPoint,dDeckPoint};
+export {REGISTRATION,FIG76,cDeckPoint,dDeckPoint};
 export const {COMPARISON_MARKS,STUDY}=V6;
 const {union,ornaments}=V6;
 export const DECKS={...V6.DECKS,c:C_DECK,d:D_DECK};
@@ -91,6 +91,35 @@ function furnitureScene(model){
  }
  return {faces,edges};
 }
+// Factual period description: white Jacobean panelling, large leaded
+// windows in front of grouped sidelights, moulded ceiling. The repeated
+// rectangular pattern is deliberately an original schematic, not a traced
+// historic ornament schedule.
+function saloonDecoration(model,hatch){
+ const y=model.baseY,z0=dDeckPoint([910,630])[1],z1=dDeckPoint([1260,630])[1],sides=[],edges=[];
+ const line=(a,b)=>edges.push({a,b,style:'detail'});
+ for(const s of model.segments.filter(s=>s.id.startsWith('perimeter:'))){
+  if(Math.abs(s.b[1]-s.a[1])<1)continue;
+  const t0=(z0-s.a[1])/(s.b[1]-s.a[1]),t1=(z1-s.a[1])/(s.b[1]-s.a[1]),lo=Math.max(0,Math.min(t0,t1)),hi=Math.min(1,Math.max(t0,t1));
+  if(hi<=lo)continue;const at=t=>s.a.map((v,i)=>v+t*(s.b[i]-v)),a=at(lo),b=at(hi),length=Math.hypot(...a.map((v,i)=>v-b[i]));
+  if(length<.8)continue;sides.push({...s,a,b});
+  const count=Math.max(1,Math.round(length/3.8)),p=(u,h)=>[a[0]+u*(b[0]-a[0]),y+h,a[1]+u*(b[1]-a[1])];
+  for(let i=0;i<count;i++){
+   const l=(i+.08)/count,r=(i+.92)/count,frame=[p(l,1.22),p(r,1.22),p(r,2.70),p(l,2.70)];
+   frame.forEach((a,j)=>line(a,frame[(j+1)%4]));
+   const n=i%2?4:6;
+   for(let j=1;j<n;j++){const u=l+(r-l)*j/n;line(p(u,1.22),p(u,2.70));}
+   line(p(l,1.96),p(r,1.96));
+  }
+  line(p(0,2.82),p(1,2.82));
+ }
+ // Indicative ceiling moulding panels, confined to the open dining bays.
+ for(const [lower,upper] of [[546,596],[664,716]])for(let u=924;u<1130;u+=35){
+  const points=[[u,lower],[u+28,lower],[u+28,upper],[u,upper]].map(dDeckPoint).map(([x,z])=>[x,y+2.97,z]);
+  points.forEach((p,i)=>line(p,points[(i+1)%4]));
+ }
+ return union({faces:[],edges},wallPanelling(sides,y,{hatch}));
+}
 function newDeckStructure(deck,opts){
  const d=DECKS[deck].model,y=d.baseY,isD=deck==='d';
  const lightweight=new Set(d.obstacles.filter(o=>['chair','table'].includes(o.fixture)).map(o=>o.id));
@@ -99,9 +128,9 @@ function newDeckStructure(deck,opts){
  const liftPixels=isD?[[1270,610],[1289,610],[1289,650],[1270,650]]:[[1270,400],[1286,400],[1286,427],[1270,427]];
  const lift=liftPixels.map(isD?dDeckPoint:cDeckPoint);
  const liftSegments=lift.map((a,i)=>({a,b:lift[(i+1)%4],height:isD?3.02:2.65,kind:'lift'}));
- const publicWalls=d.walls.filter(s=>isD?s.id.startsWith('d-saloon')||s.id.startsWith('d-entrance'):s.id.startsWith('c-library'));
+ const publicWalls=d.walls.filter(s=>isD?s.id.startsWith('d-saloon')||s.id.startsWith('d-entrance')||s.id.startsWith('d-dining-bay'):s.id.startsWith('c-library'));
  return union(buildInteriorScene({...d,segments}),buildInteriorScene({baseY:y,segments:liftSegments}),furnitureScene(d),
-  doorLintels(d.doors,y,{head:2.1,height:isD?3.02:2.65}),...(opts.detail?[wallPanelling(publicWalls,y,{hatch:opts.hatch})]:[]));
+  doorLintels(d.doors,y,{head:2.1,height:isD?3.02:2.65}),...(opts.detail?[wallPanelling(publicWalls,y,{hatch:opts.hatch}),...(isD?[saloonDecoration(d,opts.hatch)]:[])]:[]));
 }
 const stairMesh=Object.fromEntries(Object.entries(STAIR_ROUTES).map(([id,r])=>[id,union(stairScene(r.stair),ornaments(r.stair))]));
 function localFloors(deck,revision){
@@ -114,7 +143,7 @@ export function worldScene(state,{hatch=false,detail=true}={}){
  const rev=state.revision??'1911',route=STAIR_ROUTES[state.route],ids=state.kind==='stair'?[route.upper,route.lower]:[state.deck];
  const routes=Object.values(STAIR_ROUTES).filter(r=>route?(route.id.startsWith('bc-')?r.id.startsWith('bc-'):r.id===route.id):ids.some(id=>r.upper===id||r.lower===id));
  const structures=ids.map(id=>id==='a'||id==='b'?V6.deckStructure(id,rev,{hatch,detail}):newDeckStructure(id,{hatch,detail}));
- return union(...structures,...ids.map(id=>localFloors(id,rev)),...routes.map(r=>stairMesh[r.id]));
+ return union(...structures,...ids.map(id=>localFloors(id,rev)),...(ids.includes('d')&&!ids.includes('c')?[localFloors('c',rev)]:[]),...routes.map(r=>stairMesh[r.id]));
 }
 
 // Preserve physical aspect for a full-length ship plan while meeting the
@@ -171,6 +200,6 @@ export function exportTitanicInteriorSVG(lines,settings,selection,kind='perspect
  const out=exportSVG(lines,settings),label=revision==='1911'?'1911 shared Olympic/Titanic design':'1912 evidence study (not verified as fitted)';
  const info=settings.sectionInfo;
  const extra=kind==='section'&&info&&Number.isFinite(info.transverse)&&[5,25].includes(info.scaleMetres)&&['full','staircase','dining'].includes(info.focus)?' Cut x='+info.transverse+' m; '+info.focus+'; scale bar '+info.scaleMetres+' m.':'';
- const desc='Titanic World v0.7, '+selection+' '+kind+'; '+label+'; The Shipbuilder Plates III–IV, June 1911; 1912 British inquiry report. C Deck full-length compartment study; D Deck first-class slice; indicative furnishings, stair and nominal/factual central levels, not a verified as-fitted survey.'+extra+' Internet Archive, João Gonçalves collection, Public Domain Mark 1.0.';
+ const desc='Titanic World v0.7, '+selection+' '+kind+'; '+label+'; The Shipbuilder Plates III–IV and Figure 76, June 1911; 1912 British inquiry report. C Deck full-length compartment study; D Deck first-class slice; indicative furnishings, stair and nominal/factual central levels, not a verified as-fitted survey.'+extra+' Internet Archive, João Gonçalves collection, Public Domain Mark 1.0.';
  return {...out,svg:out.svg.replace('>\n','>\n<desc>'+desc+'</desc>\n')};
 }

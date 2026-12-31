@@ -121,3 +121,12 @@ the 1912 inquiry evidence study, fittings and section drawing. The archived
 NARA image is still reference-only and no new museum reuse clearance has been
 received. The catalogue now identifies the 1912 inquiry and 1911 descriptive
 text as additional factual sources.
+
+## v0.7: C/D alignment, D Deck and Figure 76
+
+See [v0.7-validation.md](v0.7-validation.md) for held-out registration checks,
+C Deck full-length compartment-level geometry, D Deck first-class slice and
+the original Fig. 76 room/furniture study. The catalogue identifies the
+acquired 1911 figure within the checksummed book (zero-indexed PDF page
+264). An enquiry was sent to Royal Museums Greenwich on 31 December 2026
+for LMQ/1/14/23; no permission or charges have yet been agreed.

@@ -3,7 +3,7 @@
 // are claimed. Doors/fixture placement, blocked bands and heights estimated.
 import {DECKS as V6,STAIR_ENDPOINTS as V6_ENDPOINTS} from './titanic-world-v6.mjs';
 import {SURVEY_DECKS} from './titanic-survey.mjs';
-import {cDeckPoint,dDeckPoint,previousCPointToV7} from './titanic-registration-v7.mjs';
+import {cDeckPoint,dDeckPoint,previousCPointToV7,FIG76} from './titanic-registration-v7.mjs';
 import {compileWallPaths,createInterior,canStand} from './interior-geometry.mjs';
 
 const outline=id=>SURVEY_DECKS.find(d=>d.id===id).outline[0];
@@ -28,12 +28,12 @@ const polygon=(cx,cy,rx,ry,n=12)=>Array.from({length:n},(_,i)=>[cx+rx*Math.cos(i
 function makePlan(id,map,boundary,height){
  const walls=[],obstacles=[],stations=[];
  const path=(name,points,openings=[],type='wall',h=height)=>{
-  const doors=openings.map(([from,to,description='Interpreted access gap'])=>({edge:0,from,to,evidence:'inferred',description}));
+  const doors=openings.map(([from,to,description='Interpreted access gap',evidence='inferred'])=>({edge:0,from,to,evidence,description}));
   walls.push({id:name,points:mapRing(points,map),height:h,kind:type,doors});
  };
- const ring=(name,kind,points,h=height,fixture)=>obstacles.push({id:name,kind,height:h,ring:mapRing(points,map),...(fixture?{fixture}:{})});
- const box=(name,kind,x0,y0,x1,y1,h,fixture)=>ring(name,kind,rectangle(x0,y0,x1,y1),h,fixture);
- const disc=(name,kind,x,y,rx,ry,h,fixture)=>ring(name,kind,polygon(x,y,rx,ry),h,fixture);
+ const ring=(name,kind,points,h=height,fixture,source)=>obstacles.push({id:name,kind,height:h,ring:mapRing(points,map),...(fixture?{fixture}:{}),...(source?{source}:{})});
+ const box=(name,kind,x0,y0,x1,y1,h,fixture,source)=>ring(name,kind,rectangle(x0,y0,x1,y1),h,fixture,source);
+ const disc=(name,kind,x,y,rx,ry,h,fixture,source)=>ring(name,kind,polygon(x,y,rx,ry),h,fixture,source);
  const station=(key,name,point,look)=>{
   const position=map(point),target=map(look);
   stations.push({deck:id,id:key,name,position,yaw:Math.atan2(target[0]-position[0],target[1]-position[1])});
@@ -161,8 +161,8 @@ d.box('d-forward-boiler','casing',1102,610,1205,650,3.02);
 d.path('d-saloon-aft-port',[[910,539],[910,611]],[[.62,.77]]);
 d.path('d-saloon-aft-starboard',[[910,655],[910,730]],[[.40,.55]]);
 // Two nominal doors connect the reception room with the dining saloon.
-d.path('d-saloon-port-partition',[[1150,535],[1150,610]],[[40/75,54/75,'Interpreted dining/reception access']]);
-d.path('d-saloon-starboard-partition',[[1150,650],[1150,727]],[[25/77,39/77,'Interpreted dining/reception access']]);
+d.path('d-saloon-port-partition',[[1150,535],[1150,610]],[[66/75,1,'Figure 76 inner aisle aperture, approximate scale','drawn']]);
+d.path('d-saloon-starboard-partition',[[1150,650],[1150,727]],[[0,14/77,'Figure 76 inner aisle aperture, approximate scale','drawn']]);
 d.box('d-grand-stair-lifts','stairs',1240,610,1289,650,1.15);
 d.path('d-entrance-port',[[1260,535],[1260,590]],[[.45,.64]]);
 d.path('d-entrance-starboard',[[1260,669],[1260,725]],[[.43,.63]]);
@@ -180,19 +180,31 @@ d.box('d-cabin-bed','furniture',1362,540,1370,555,.55,'bed');
 d.box('d-cabin-wardrobe','furniture',1378,540,1382,547,1.9,'cabinet');
 d.box('d-cabin-washstand','furniture',1378,558,1382,564,.82,'washstand');
 
-// Sample table and chair groupings in the documented dining space; not a
-// verified seating plan/count. Leave generously traversable aisles.
-let number=0;
-for(const y of [568,699])for(const x of [940,986,1032,1078,1124]){
- const i=number++;
- d.disc('d-table-'+i,'furniture',x,y,6.5,6.5,.76,'table');
- for(const [j,dx,dy] of [[0,-11,0],[1,11,0],[2,0,-11],[3,0,11]])
-  d.box('d-chair-'+i+'-'+j,'furniture',x+dx-2.3,y+dy-2.3,x+dx+2.3,y+dy+2.3,.46,'chair');
+// Register the selected Fig. 76 actual table centres. Chairs are approximate
+// four-seat samples, not a complete furniture or seating inventory.
+for(const t of FIG76.tables){
+ const [x,y]=FIG76.fit.map(t.centre),rx=t.ry*FIG76.fit.scale,ry=t.rx*FIG76.fit.scale;
+ if(t.shape==='rect')d.box(t.id,'furniture',x-rx,y-ry,x+rx,y+ry,.76,'table','SB1911-F76');
+ else d.disc(t.id,'furniture',x,y,rx,ry,.76,'table','SB1911-F76');
+ const chair=2.15,sep=3.8;
+ for(const [j,dx,dy] of [[0,-rx-sep,0],[1,rx+sep,0],[2,0,-ry-sep],[3,0,ry+sep]]){
+  // Keep chair back orientation tied to the D pixel axes.
+  const id=t.room==='dining'?'d-chair-'+t.id.slice('d-table-'.length)+'-'+j:'d-chair-'+(100+Number(t.id.slice('d-reception-table-'.length)))+'-'+j;
+  // Omit three schematic seats that would overlap a column, divider or
+  // another chair in the approximate registration. Table centres stay fixed.
+  if(['d-chair-8-3','d-chair-19-2','d-chair-18-1'].includes(id))continue;
+  d.box(id,'furniture',x+dx-chair,y+dy-chair,x+dx+chair,y+dy+chair,.46,'chair');
+ }
 }
-// Indicative reception seating and simple structural columns.
-for(const x of [1175,1217,1240]){
- d.box('d-reception-settee-'+x,'furniture',x-8,548,x+8,553,.8,'settee');
- d.box('d-reception-chair-'+x,'furniture',x-2.8,697,x+2.8,703,.46,'chair');
+// Two of the documented outer recessed-bay partitions (Figure 76). They
+// are interpreted as low dividers rather than inventing exact masonry.
+for(const [id,a,b] of [
+ ['port-a',[255,1074],[405,1074]],['port-b',[255,1415],[405,1415]],
+ ['starboard-a',[1113,1074],[962,1074]],['starboard-b',[1113,1415],[962,1415]]
+])d.path('d-dining-bay-'+id,[FIG76.fit.map(a),FIG76.fit.map(b)],[],'partition',1.9);
+// A pair of representative settees in documented reception seating areas.
+for(const [i,p] of [[0,[427,207]],[1,[955,207]]]){
+ const [x,y]=FIG76.fit.map(p);d.box('d-reception-settee-'+i,'furniture',x-2.8,y-6.8,x+2.8,y+6.8,.8,'settee');
 }
 for(const [i,x,y] of [[0,990,602],[1,1064,602],[2,990,660],[3,1064,660],[4,1219,603],[5,1219,661]])
  d.disc('d-column-'+i,'column',x,y,1.65,1.65,3.02);

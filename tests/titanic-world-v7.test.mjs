@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DECKS,getDecks,REGISTRATION,STAIR_ROUTES,stationState,stairOptions,enterGrandStair,moveGrandStair,worldCamera,worldScene,planProjection,sectionProjection,exportTitanicInteriorSVG,cDeckPoint,dDeckPoint} from '../src/titanic-world-v7.mjs';
-import {canStand,moveObserver} from '../src/interior-geometry.mjs';
+import {DECKS,getDecks,REGISTRATION,FIG76,STAIR_ROUTES,stationState,stairOptions,enterGrandStair,moveGrandStair,worldCamera,worldScene,planProjection,sectionProjection,exportTitanicInteriorSVG,cDeckPoint,dDeckPoint} from '../src/titanic-world-v7.mjs';
+import {canStand,moveObserver,pointInRing} from '../src/interior-geometry.mjs';
 import {renderScene} from '../src/projection.mjs';
 
 test('C registration uses multiple controls and reports held-out structural checks',()=>{
@@ -43,7 +43,7 @@ test('D Deck reception, dining room and stair landings are navigable in either s
   assert.ok(d.stations.some(s=>s.id==='dining'));assert.ok(d.stations.some(s=>s.id==='reception'));
   assert.ok(d.model.obstacles.filter(o=>o.kind==='furniture').length>=12);
   assert.ok(d.model.obstacles.some(o=>o.kind==='column'));
-  const p=dDeckPoint([1164,582]),q=dDeckPoint([1136,582]);
+  const p=dDeckPoint([1164,604]),q=dDeckPoint([1136,604]);
   assert.ok(canStand(d.model,p));assert.ok(canStand(d.model,q));
   assert.ok(Math.hypot(...moveObserver(d.model,p,q.map((x,i)=>x-p[i])).map((x,i)=>x-q[i]))<1e-5);
   const table=d.model.obstacles.find(o=>o.id==='d-table-0');
@@ -89,5 +89,33 @@ test('new spaces render finite, nonduplicate linework',()=>{
   const keys=mesh.edges.map(e=>[e.a,e.b].map(p=>p.map(v=>v.toFixed(6)).join(',')).sort().join('|'));
   assert.equal(new Set(keys).size,keys.length);
   assert.ok(renderScene(mesh,worldCamera(s),{aspect:1.6,far:300}).length>10);
+ }
+});
+
+test('Figure 76 registers distinct room features and provides sampled real table locations',()=>{
+ assert.equal(FIG76.sourceId,'SB1911');
+ assert.equal(FIG76.pdfPage,264);
+ assert.ok(FIG76.checkReport.rms<5); // pixels on Plate IV, not metres
+ assert.ok(FIG76.tables.length>=15);
+ for(const t of FIG76.tables){
+  const o=DECKS.d.model.obstacles.find(o=>o.id===t.id);
+  assert.ok(o,t.id);assert.equal(o.source,'SB1911-F76');
+  const midpoint=o.ring.reduce((p,q)=>p.map((v,i)=>v+q[i]/o.ring.length),[0,0]);
+  assert.ok(Math.hypot(...midpoint.map((v,i)=>v-dDeckPoint(FIG76.fit.map(t.centre))[i]))<1e-7);
+ }
+ assert.ok(DECKS.d.model.doors.some(d=>d.evidence==='drawn'&&d.description.includes('Figure 76')));
+});
+
+test('sampled D furnishings do not overlap another fixture, wall or column',()=>{
+ const d=DECKS.d.model;
+ for(const f of d.obstacles.filter(o=>o.kind==='furniture')){
+  for(const o of d.obstacles){
+   if(o===f)continue;
+   assert.ok(!f.ring.some(p=>pointInRing(p,o.ring))&&!o.ring.some(p=>pointInRing(p,f.ring)),f.id+' overlaps '+o.id);
+  }
+  for(const w of d.walls)for(let i=0;i<=60;i++){
+   const p=w.a.map((v,k)=>v+(w.b[k]-v)*i/60);
+   assert.ok(!pointInRing(p,f.ring),f.id+' overlaps '+w.id);
+  }
  }
 });

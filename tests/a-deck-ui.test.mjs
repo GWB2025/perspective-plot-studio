@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {DECKS} from '../src/titanic-world-v6.mjs';
+import {DECKS} from '../src/titanic-world-v7.mjs';
 
 test('historical A Deck controller starts, navigates and exports both views',async()=>{
   const html=readFileSync(new URL('../a-deck.html',import.meta.url),'utf8');
   const el=new Map(),callbacks=[],downloads=[];
-  const drawing={fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},closePath(){},fill(){},arc(){},setLineDash(){}};
+  const drawing={fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},closePath(){},fill(){},arc(){},setLineDash(){},fillText(){}};
   class Element{
     constructor(id=''){Object.assign(this,{id,value:'',textContent:'',children:[],listeners:{},dataset:{}});}
     addEventListener(type,fn){this.listeners[type]=fn;}
@@ -68,10 +68,30 @@ test('historical A Deck controller starts, navigates and exports both views',asy
     for(let i=1;i<=240;i++)frame(13150+i*50);
     $('view').trigger('keyup',{key:'w'});frame(25200);
     assert.equal($('deck').value,'c');
-    $('revision').value='1912-study';$('revision').trigger('change');frame(25250);
+    assert.equal($('station').value,'stairfoot-c');
+    assert.equal($('stair-tertiary').disabled,false);
+    // Full hidden-line history has been tested; use the faster wireframe
+    // mode for the long simulated key hold on the newly extended stair.
+    $('mode').value='wireframe';$('mode').trigger('change');
+    $('stair-tertiary').trigger('click');frame(25250);
+    assert.match($('deck-title').textContent,/C ↔ D/);
+    $('view').trigger('keydown',{key:'w'});
+    for(let i=1;i<=260;i++)frame(25250+i*50);
+    $('view').trigger('keyup',{key:'w'});frame(38300);
+    assert.equal($('deck').value,'d');
+    assert.equal($('station').value,'stairfoot-d');
+    $('station').value='dining';$('station').trigger('change');frame(38350);
+    assert.match($('station-name').textContent,/Dining Saloon/);
+    $('mode').value='hidden';$('mode').trigger('change');frame(38400);
+    assert.ok(Number($('segments').textContent)>0);
+    $('export-kind').value='plan';$('export-kind').trigger('change');$('export').trigger('click');
+    assert.equal(downloads.at(-1),'titanic-1911-d-deck-plan-a4.svg');
+    $('revision').value='1912-study';$('revision').trigger('change');frame(38450);
     assert.match($('historical-status').textContent,/1912 evidence study/);
-    $('section-cut').value='8';$('section-cut').trigger('input');frame(25300);
+    $('section-cut').value='8';$('section-cut').trigger('input');frame(38500);
     assert.match($('section-label').textContent,/8.0 m/);
+    $('section-focus').value='dining';$('section-focus').trigger('change');frame(38550);
+    assert.match($('section-scale').textContent,/5 m/);
     $('export-kind').value='section';$('export-kind').trigger('change');$('export').trigger('click');
     assert.equal(downloads.at(-1),'titanic-1912-study-longitudinal-section-a4.svg');
   }finally{

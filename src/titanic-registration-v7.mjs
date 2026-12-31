@@ -45,3 +45,37 @@ export function previousCPointToV7([x,z]){
  const dz=(z-tz)/s,dx=(x-tx)/s;
  return cDeckPoint([Math.cos(a)*dz+Math.sin(a)*dx,-Math.sin(a)*dz+Math.cos(a)*dx]);
 }
+
+// Original June 1911 Shipbuilder Fig. 76, rendered at 3 pixels per PDF point
+// (1452 x 2016). Caption calls it C Deck; the plan's rooms and stair/casing
+// geometry correspond to Plate IV's Saloon Deck D and the 1912 report.
+const f76Controls=[
+ {name:'aft saloon port corner',source:[250,1800],target:[910,538]},
+ {name:'aft saloon starboard corner',source:[1108,1800],target:[910,730]},
+ {name:'forward reception port corner',source:[255,185],target:[1260,535]},
+ {name:'forward reception starboard corner',source:[1120,185],target:[1260,725]}
+];
+const f76Checks=[
+ {name:'casing forward port corner',source:[590,445],target:[1205,610]},
+ {name:'casing forward starboard corner',source:[782,445],target:[1205,650]},
+ {name:'casing aft port corner',source:[590,926],target:[1102,610]},
+ {name:'casing aft starboard corner',source:[782,926],target:[1102,650]},
+ {name:'saloon partition port inner end',source:[545,700],target:[1150,601]},
+ {name:'saloon partition starboard inner end',source:[835,700],target:[1150,664]}
+];
+const f76Fit=fitSimilarity(f76Controls);
+// Manually sampled table centres and approximate half-width/half-length in
+// source-image pixels. A subset only; do not infer exact seating totals.
+const sampled=[
+ [318,797,19,15,'rect'],[334,1100,13,19,'rect'],[309,1248,23,14,'rect'],[310,1605,20,15,'rect'],
+ [410,821,22,22,'round'],[410,927,22,22,'round'],[404,1244,16,32,'oval'],[400,1563,23,23,'round'],
+ [495,1076,20,16,'rect'],[495,1333,19,23,'rect'],
+ [686,1015,19,20,'rect'],[681,1245,27,51,'oval'],[684,1470,18,15,'rect'],
+ [960,824,22,22,'round'],[960,935,22,22,'round'],[965,1246,16,33,'oval'],[958,1562,22,22,'round'],
+ [1050,801,20,15,'rect'],[1020,1110,17,18,'rect'],[1050,1248,21,15,'rect'],[1050,1604,19,14,'rect'],
+ [870,1075,20,18,'rect'],[870,1420,20,16,'rect']
+].map(([x,y,rx,ry,shape],i)=>({id:'d-table-'+i,centre:[x,y],rx,ry,shape,room:'dining'}));
+const reception=[
+ [398,317,12,12,'round'],[304,486,12,12,'round'],[973,400,12,12,'round'],[1082,485,12,12,'round']
+].map(([x,y,rx,ry,shape],i)=>({id:'d-reception-table-'+i,centre:[x,y],rx,ry,shape,room:'reception'}));
+export const FIG76={sourceId:'SB1911',pdfPage:264,figure:76,controls:f76Controls,checks:f76Checks,fit:f76Fit,checkReport:registrationResiduals(f76Fit,f76Checks),tables:[...sampled,...reception]};

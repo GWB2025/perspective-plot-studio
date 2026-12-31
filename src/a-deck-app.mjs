@@ -1,5 +1,4 @@
-import {planProjection} from './titanic-a-deck.mjs';
-import {DECKS,getDecks,STAIR_ENDPOINTS,STAIR_ROUTES,COMPARISON_MARKS,stationState,stairOptions,canEnterGrandStair,enterGrandStair,moveGrandStair,worldCamera,worldScene,sectionProjection,exportTitanicInteriorSVG} from './titanic-world-v6.mjs';
+import {DECKS,getDecks,STAIR_ENDPOINTS,STAIR_ROUTES,COMPARISON_MARKS,stationState,stairOptions,canEnterGrandStair,enterGrandStair,moveGrandStair,worldCamera,worldScene,sectionProjection,planProjection,exportTitanicInteriorSVG} from './titanic-world-v7.mjs';
 import {moveObserver} from './interior-geometry.mjs';
 import {renderScene} from './projection.mjs';
 const $=id=>document.getElementById(id),view=$('view'),map=$('plan'),section=$('section');
@@ -38,6 +37,8 @@ function sync(){
  $('stair-access').textContent=onStair?'On the Grand Staircase':options.length?label(options[0]):'Enter Grand Staircase';
  $('stair-secondary').hidden=options.length<2;$('stair-secondary').disabled=options.length<2;
  $('stair-secondary').textContent=options.length>1?label(options[1]):'Second stair route';
+ $('stair-tertiary').hidden=options.length<3;$('stair-tertiary').disabled=options.length<3;
+ $('stair-tertiary').textContent=options.length>2?label(options[2]):'Third stair route';
  $('deck-title').textContent=onStair?'Grand Staircase · '+STAIR_ROUTES[state.route].name:decks()[selectedDeck].name;
  $('plan-title').textContent=decks()[deck].name+' plan';
  $('export-kind').disabled=onStair;
@@ -136,13 +137,18 @@ function drawSection(camera){
  sectionCtx.strokeStyle='#344841';sectionCtx.lineWidth=1.3;
  stroke(sectionCtx,p.lines.filter(l=>l.style==='structure'),toCanvas);
  sectionCtx.strokeStyle='#8053a4';sectionCtx.setLineDash([4,3]);stroke(sectionCtx,p.guides,toCanvas);sectionCtx.setLineDash([]);
+ sectionCtx.strokeStyle='#344841';stroke(sectionCtx,p.scaleLines,toCanvas);
+ sectionCtx.fillStyle='#344841';sectionCtx.font='12px sans-serif';
+ for(const level of p.levels){const [lx,ly]=toCanvas(level.at);sectionCtx.fillText(level.id.toUpperCase(),lx,ly-4);}
+ const [sx,sy]=toCanvas(p.scaleLabel);sectionCtx.textAlign='center';sectionCtx.fillText(p.scaleMetres+' m',sx,sy-4);sectionCtx.textAlign='left';
+ $('section-scale').textContent='Scale bar · '+p.scaleMetres+' m';
  const [x,y]=toCanvas(p.project([camera.z,camera.y]));if(Math.abs(p.project([camera.z,camera.y]).x)<=1){sectionCtx.fillStyle='#326b96';sectionCtx.beginPath();sectionCtx.arc(x,y,4,0,Math.PI*2);sectionCtx.fill();}
  $('section-label').textContent=p.transverse===0?'Centreline · 0.0 m':Math.abs(p.transverse).toFixed(1)+' m '+(p.transverse<0?'port':'starboard');
 }
 function plot(){
  const kind=state.kind==='stair'?'perspective':$('export-kind').value,plan=plans[revision][mapDeck()],penWidth=Number($('nib').value),cut=kind==='section'?sectionView():null;
  const strokeStyles=$('weight').value==='architectural'?{structure:penWidth,detail:Math.max(.12,penWidth*.72),hatch:Math.max(.1,penWidth*.48)}:null;
- return exportTitanicInteriorSVG(cut?cut.lines:kind==='plan'?plan.lines:lines,{paper:$('paper').value,orientation:$('orientation').value,margin:Number($('margin').value),penWidth,strokeStyles,aspect:cut?cut.aspect:kind==='plan'?plan.aspect:aspect},cut?'all':state.kind==='stair'?'stair':state.deck,kind,revision);
+ return exportTitanicInteriorSVG(cut?cut.lines:kind==='plan'?plan.lines:lines,{paper:$('paper').value,orientation:$('orientation').value,margin:Number($('margin').value),penWidth,strokeStyles,sectionInfo:cut,aspect:cut?cut.aspect:kind==='plan'?plan.aspect:aspect},cut?'all':state.kind==='stair'?'stair':state.deck,kind,revision);
 }
 function stats(){
  try{const out=plot();$('export-stats').textContent=out.width+' × '+out.height+' mm · '+out.segments+' paths · '+(out.lengthMm/1000).toFixed(2)+' m';$('export').disabled=!out.segments;}
@@ -172,6 +178,7 @@ $('station').addEventListener('change',()=>jump(selectedDeck,$('station').value)
 $('reset').addEventListener('click',()=>jump(selectedDeck,selectedStation));
 $('stair-access').addEventListener('click',()=>enter(0));
 $('stair-secondary').addEventListener('click',()=>enter(1));
+$('stair-tertiary').addEventListener('click',()=>enter(2));
 $('revision').addEventListener('change',()=>{revision=$('revision').value;jump(selectedDeck,selectedStation);});
 $('section-cut').addEventListener('input',()=>dirty=true);
 $('section-focus').addEventListener('change',()=>dirty=true);
