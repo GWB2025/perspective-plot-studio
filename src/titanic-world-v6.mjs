@@ -236,3 +236,7 @@ export function exportTitanicInteriorSVG(lines,settings,selection,kind='perspect
  const desc='Titanic World v0.6, '+selection+' '+kind+'; '+label+'; The Shipbuilder Plates III–IV, June 1911; 1912 British inquiry report. C Deck central forward slice, estimated elevations, stair and fittings; sectional stair paths projected as guides. Internet Archive, João Gonçalves collection, Public Domain Mark 1.0.';
  return {...out,svg:out.svg.replace('>\n','>\n<desc>'+desc+'</desc>\n')};
 }
+
+// Shared scene primitives for later registered decks. The v0.6 exports and
+// reproducible legacy samples retain their original behaviour.
+export {union,ornaments,deckStructure,localFloors};
