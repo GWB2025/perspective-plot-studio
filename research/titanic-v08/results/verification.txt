@@ -1,0 +1,67 @@
+Verification 2027-01-01 · source e53a4346476c1a0e25ce088f27d719a999d108b3
+Python 3.12.16
+v24.24.0
+NumPy 2.3.5 Matplotlib 3.10.8
+$ python -m unittest -v test_calibration
+test_audited_external_c_matches_reference_manifest (test_calibration.NetworkTests.test_audited_external_c_matches_reference_manifest) ... ok
+test_audited_features_are_separated (test_calibration.NetworkTests.test_audited_features_are_separated) ... ok
+test_feature_weighting_and_point_weighting_agree_on_balanced_audit (test_calibration.NetworkTests.test_feature_weighting_and_point_weighting_agree_on_balanced_audit) ... ok
+test_heldout_never_enters_default_solve (test_calibration.NetworkTests.test_heldout_never_enters_default_solve) ... ok
+test_historical_dimensions_not_constraints (test_calibration.NetworkTests.test_historical_dimensions_not_constraints) ... ok
+test_holdout_split_unique (test_calibration.NetworkTests.test_holdout_split_unique) ... ok
+test_joint_objective_not_worse_than_sequential (test_calibration.NetworkTests.test_joint_objective_not_worse_than_sequential) ... ok
+test_nara_baseline_reproduction (test_calibration.NetworkTests.test_nara_baseline_reproduction) ... ok
+test_nara_fixed_scale_is_not_absorbed_by_two_anchors (test_calibration.NetworkTests.test_nara_fixed_scale_is_not_absorbed_by_two_anchors) ... ok
+test_network_respects_shared_plate_constraints (test_calibration.NetworkTests.test_network_respects_shared_plate_constraints) ... ok
+test_rank_deficient_network_rejected (test_calibration.NetworkTests.test_rank_deficient_network_rejected) ... ok
+test_sequential_legacy_fit_recreates_baseline (test_calibration.NetworkTests.test_sequential_legacy_fit_recreates_baseline) ... ok
+test_synthetic_four_deck_network (test_calibration.NetworkTests.test_synthetic_four_deck_network) ... ok
+test_v7_recovery (test_calibration.NetworkTests.test_v7_recovery) ... ok
+test_affine_recovers_shear_and_anisotropy (test_calibration.TransformTests.test_affine_recovers_shear_and_anisotropy) ... ok
+test_affine_rejects_collinear_controls (test_calibration.TransformTests.test_affine_rejects_collinear_controls) ... ok
+test_inverse_and_axis_swap (test_calibration.TransformTests.test_inverse_and_axis_swap) ... ok
+test_reflection_rejected (test_calibration.TransformTests.test_reflection_rejected) ... ok
+test_rms_is_euclidean_per_landmark (test_calibration.TransformTests.test_rms_is_euclidean_per_landmark) ... ok
+test_similarity_recovers_known_transform (test_calibration.TransformTests.test_similarity_recovers_known_transform) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.082s
+
+OK
+$ python analyse.py
+$ node --test test-candidate.mjs test-dry-run.mjs
+✔ candidate maps and inverses round trip in [Z,X] metres (1.820987ms)
+✔ all three Plate IV rows share same linear transform; A datum unchanged (1.223957ms)
+✔ migrate source-backed world positions by inverse of v0.7 (0.961274ms)
+✔ heading is migrated from transformed look direction, not translated (0.594987ms)
+✔ invalid and reflected transforms rejected (0.958115ms)
+✔ horizontal remapping preserves both variants and all station clearances (14.151867ms)
+✔ dry run creates no mutations of original historical data or stairs (42.582663ms)
+✔ landing displacement is reported and A datum remains unchanged (8.972875ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 402.699177
+$ node dry-run.mjs > results/dry-run.json
+$ node --test ../../tests/titanic-world-v7.test.mjs
+✔ C registration uses multiple controls and reports held-out structural checks (1.508203ms)
+✔ C Deck has bow-to-stern outline, marked wells, library and aft rooms (0.733104ms)
+✔ C corridor extends across former model boundary and through second class library door (1.059765ms)
+✔ D Deck reception, dining room and stair landings are navigable in either study (5.799167ms)
+✔ C to D staircase is reversible; C retains B branches (1.980927ms)
+✔ metric full C plan and four-level sections export without aspect distortion (9.516749ms)
+✔ new spaces render finite, nonduplicate linework (245.793645ms)
+✔ Figure 76 registers distinct room features and provides sampled real table locations (0.574703ms)
+✔ sampled D furnishings do not overlap another fixture, wall or column (113.108877ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 698.612973

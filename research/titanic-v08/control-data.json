@@ -1,0 +1,1940 @@
+{
+  "source_commit": "e53a4346476c1a0e25ce088f27d719a999d108b3",
+  "pdf_sha256": "522bb57f8ce8348f01069da95e6c8d7ffb2a95b4d2f7de15b24e6d216dcea518",
+  "source_note": "The Shipbuilder June 1911, plates III/IV; PDF indices 316/318 (page numbers 317/319), 1.5 pixels/PDF point. Coordinates top-left origin. Target order [forward,starboard] metres.",
+  "baseline": {
+    "a": {
+      "matrix": [
+        [
+          0.14622736073465603,
+          -0.000513078458709515
+        ],
+        [
+          0.0005130784587379367,
+          0.14622736073471287
+        ]
+      ],
+      "translation": [
+        -147.53263233366792,
+        -128.61440340381026
+      ]
+    },
+    "b": {
+      "matrix": [
+        [
+          0.1486196283949539,
+          -0.0005214723803135257
+        ],
+        [
+          0.000521472380334842,
+          0.14861962839496812
+        ]
+      ],
+      "translation": [
+        -151.00429850694948,
+        -26.984459189710456
+      ]
+    },
+    "c": {
+      "matrix": [
+        [
+          0.1488979038610978,
+          -0.0004926443945691972
+        ],
+        [
+          0.0004926443945478809,
+          0.1488979038610978
+        ]
+      ],
+      "translation": [
+        -151.12588690301504,
+        -61.99577660804271
+      ]
+    },
+    "d": {
+      "matrix": [
+        [
+          0.1489433164016134,
+          -0.0007725472154334057
+        ],
+        [
+          0.0007725472154191948,
+          0.1489433164016134
+        ]
+      ],
+      "translation": [
+        -150.8530916306901,
+        -94.6289364715258
+      ]
+    }
+  },
+  "ties": [
+    {
+      "name": "aft staircase aft extremity",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        743,
+        876
+      ],
+      "lower_pixel": [
+        752,
+        178
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "stair-aft"
+    },
+    {
+      "name": "forward staircase aft extremity",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        1240,
+        876
+      ],
+      "lower_pixel": [
+        1241,
+        178
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "stair-forward"
+    },
+    {
+      "name": "aft first staircase aft end",
+      "upper": "b",
+      "lower": "c",
+      "upper_pixel": [
+        752,
+        178
+      ],
+      "lower_pixel": [
+        752,
+        412
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "stair-aft"
+    },
+    {
+      "name": "forward first staircase aft end",
+      "upper": "b",
+      "lower": "c",
+      "upper_pixel": [
+        1241,
+        178
+      ],
+      "lower_pixel": [
+        1239,
+        412
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "stair-forward"
+    },
+    {
+      "name": "reciprocating engine casing forward port corner",
+      "upper": "b",
+      "lower": "c",
+      "upper_pixel": [
+        849,
+        159
+      ],
+      "lower_pixel": [
+        849,
+        395
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "engine"
+    },
+    {
+      "name": "reciprocating engine casing forward starboard corner",
+      "upper": "b",
+      "lower": "c",
+      "upper_pixel": [
+        849,
+        199
+      ],
+      "lower_pixel": [
+        849,
+        434
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "engine"
+    },
+    {
+      "name": "No. 2 boiler casing forward port corner",
+      "upper": "b",
+      "lower": "c",
+      "upper_pixel": [
+        1193,
+        159
+      ],
+      "lower_pixel": [
+        1193,
+        394
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "No. 2 boiler casing forward starboard corner",
+      "upper": "b",
+      "lower": "c",
+      "upper_pixel": [
+        1193,
+        198
+      ],
+      "lower_pixel": [
+        1193,
+        434
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "reciprocating engine casing aft port corner",
+      "upper": "b",
+      "lower": "c",
+      "upper_pixel": [
+        791,
+        159
+      ],
+      "lower_pixel": [
+        785,
+        396
+      ],
+      "split": "check",
+      "origin": "legacy",
+      "group": "engine"
+    },
+    {
+      "name": "reciprocating engine casing aft starboard corner",
+      "upper": "b",
+      "lower": "c",
+      "upper_pixel": [
+        791,
+        199
+      ],
+      "lower_pixel": [
+        785,
+        434
+      ],
+      "split": "check",
+      "origin": "legacy",
+      "group": "engine"
+    },
+    {
+      "name": "No. 2 boiler casing aft port corner",
+      "upper": "b",
+      "lower": "c",
+      "upper_pixel": [
+        1107,
+        159
+      ],
+      "lower_pixel": [
+        1108,
+        394
+      ],
+      "split": "check",
+      "origin": "legacy",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "No. 2 boiler casing aft starboard corner",
+      "upper": "b",
+      "lower": "c",
+      "upper_pixel": [
+        1107,
+        198
+      ],
+      "lower_pixel": [
+        1108,
+        434
+      ],
+      "split": "check",
+      "origin": "legacy",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "second class stair enclosure forward end",
+      "upper": "c",
+      "lower": "d",
+      "upper_pixel": [
+        575,
+        412
+      ],
+      "lower_pixel": [
+        575,
+        630
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "stair-second"
+    },
+    {
+      "name": "forward first class stair aft end",
+      "upper": "c",
+      "lower": "d",
+      "upper_pixel": [
+        1239,
+        412
+      ],
+      "lower_pixel": [
+        1240,
+        630
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "stair-forward"
+    },
+    {
+      "name": "No. 2 boiler casing forward port corner",
+      "upper": "c",
+      "lower": "d",
+      "upper_pixel": [
+        1193,
+        394
+      ],
+      "lower_pixel": [
+        1192,
+        610
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "No. 2 boiler casing forward starboard corner",
+      "upper": "c",
+      "lower": "d",
+      "upper_pixel": [
+        1193,
+        434
+      ],
+      "lower_pixel": [
+        1192,
+        650
+      ],
+      "split": "fit",
+      "origin": "legacy",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "No. 2 boiler casing aft port corner",
+      "upper": "c",
+      "lower": "d",
+      "upper_pixel": [
+        1108,
+        394
+      ],
+      "lower_pixel": [
+        1118,
+        610
+      ],
+      "split": "check",
+      "origin": "legacy",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "No. 2 boiler casing aft starboard corner",
+      "upper": "c",
+      "lower": "d",
+      "upper_pixel": [
+        1108,
+        434
+      ],
+      "lower_pixel": [
+        1118,
+        650
+      ],
+      "split": "check",
+      "origin": "legacy",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "forward boiler space forward port corner",
+      "upper": "c",
+      "lower": "d",
+      "upper_pixel": [
+        1478,
+        396
+      ],
+      "lower_pixel": [
+        1478,
+        609
+      ],
+      "split": "check",
+      "origin": "legacy",
+      "group": "boiler-forward"
+    },
+    {
+      "name": "forward boiler space forward starboard corner",
+      "upper": "c",
+      "lower": "d",
+      "upper_pixel": [
+        1478,
+        435
+      ],
+      "lower_pixel": [
+        1478,
+        650
+      ],
+      "split": "check",
+      "origin": "legacy",
+      "group": "boiler-forward"
+    },
+    {
+      "name": "forward boiler inner casing, aft port",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        1370,
+        853
+      ],
+      "lower_pixel": [
+        1374,
+        155
+      ],
+      "split": "fit",
+      "origin": "new visual reading",
+      "group": "boiler-forward"
+    },
+    {
+      "name": "forward boiler inner casing, aft starboard",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        1370,
+        895
+      ],
+      "lower_pixel": [
+        1374,
+        197
+      ],
+      "split": "fit",
+      "origin": "new visual reading",
+      "group": "boiler-forward"
+    },
+    {
+      "name": "forward boiler inner casing, forward port",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        1438,
+        853
+      ],
+      "lower_pixel": [
+        1443,
+        155
+      ],
+      "split": "fit",
+      "origin": "new visual reading",
+      "group": "boiler-forward"
+    },
+    {
+      "name": "forward boiler inner casing, forward starboard",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        1438,
+        895
+      ],
+      "lower_pixel": [
+        1443,
+        197
+      ],
+      "split": "fit",
+      "origin": "new visual reading",
+      "group": "boiler-forward"
+    },
+    {
+      "name": "aft boiler inner casing, aft port",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        877,
+        855
+      ],
+      "lower_pixel": [
+        880,
+        158
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, aft starboard",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        877,
+        897
+      ],
+      "lower_pixel": [
+        880,
+        201
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, forward port",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        947,
+        855
+      ],
+      "lower_pixel": [
+        951,
+        158
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, forward starboard",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        947,
+        897
+      ],
+      "lower_pixel": [
+        951,
+        201
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, aft port",
+      "upper": "a",
+      "lower": "c",
+      "upper_pixel": [
+        877,
+        855
+      ],
+      "lower_pixel": [
+        878,
+        394
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, aft starboard",
+      "upper": "a",
+      "lower": "c",
+      "upper_pixel": [
+        877,
+        897
+      ],
+      "lower_pixel": [
+        878,
+        435
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, forward port",
+      "upper": "a",
+      "lower": "c",
+      "upper_pixel": [
+        947,
+        855
+      ],
+      "lower_pixel": [
+        949,
+        394
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, forward starboard",
+      "upper": "a",
+      "lower": "c",
+      "upper_pixel": [
+        947,
+        897
+      ],
+      "lower_pixel": [
+        949,
+        435
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, aft port",
+      "upper": "a",
+      "lower": "d",
+      "upper_pixel": [
+        877,
+        855
+      ],
+      "lower_pixel": [
+        879,
+        612
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, aft starboard",
+      "upper": "a",
+      "lower": "d",
+      "upper_pixel": [
+        877,
+        897
+      ],
+      "lower_pixel": [
+        879,
+        654
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, forward port",
+      "upper": "a",
+      "lower": "d",
+      "upper_pixel": [
+        947,
+        855
+      ],
+      "lower_pixel": [
+        952,
+        612
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "aft boiler inner casing, forward starboard",
+      "upper": "a",
+      "lower": "d",
+      "upper_pixel": [
+        947,
+        897
+      ],
+      "lower_pixel": [
+        952,
+        654
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-aft"
+    },
+    {
+      "name": "engine inner aft port",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        792,
+        855
+      ],
+      "lower_pixel": [
+        795,
+        159
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "engine"
+    },
+    {
+      "name": "engine inner aft starboard",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        792,
+        897
+      ],
+      "lower_pixel": [
+        795,
+        202
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "engine"
+    },
+    {
+      "name": "No. 2 boiler inner casing, aft port",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        1125,
+        853
+      ],
+      "lower_pixel": [
+        1127,
+        157
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "No. 2 boiler inner casing, aft starboard",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        1125,
+        895
+      ],
+      "lower_pixel": [
+        1127,
+        200
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "No. 2 boiler inner casing, forward port",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        1195,
+        853
+      ],
+      "lower_pixel": [
+        1195,
+        157
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-no2"
+    },
+    {
+      "name": "No. 2 boiler inner casing, forward starboard",
+      "upper": "a",
+      "lower": "b",
+      "upper_pixel": [
+        1195,
+        895
+      ],
+      "lower_pixel": [
+        1195,
+        200
+      ],
+      "split": "check",
+      "origin": "new visual reading",
+      "group": "boiler-no2"
+    }
+  ],
+  "nara": {
+    "a": {
+      "fit": [
+        {
+          "name": "aft staircase",
+          "source": [
+            1036,
+            1296
+          ],
+          "deck_pixel": [
+            743,
+            876
+          ]
+        },
+        {
+          "name": "forward staircase",
+          "source": [
+            1614,
+            1300
+          ],
+          "deck_pixel": [
+            1240,
+            876
+          ]
+        }
+      ],
+      "check": [
+        {
+          "name": "aft deck end",
+          "source": [
+            600,
+            1295
+          ],
+          "deck_pixel": [
+            384,
+            879
+          ]
+        },
+        {
+          "name": "forward deck end",
+          "source": [
+            1958,
+            1308
+          ],
+          "deck_pixel": [
+            1528,
+            874
+          ]
+        },
+        {
+          "name": "forward port edge",
+          "source": [
+            1958,
+            1190
+          ],
+          "deck_pixel": [
+            1528,
+            778
+          ]
+        },
+        {
+          "name": "forward starboard edge",
+          "source": [
+            1958,
+            1410
+          ],
+          "deck_pixel": [
+            1528,
+            970
+          ]
+        }
+      ]
+    },
+    "b": {
+      "fit": [
+        {
+          "name": "aft staircase",
+          "source": [
+            1036,
+            1617
+          ],
+          "deck_pixel": [
+            752,
+            178
+          ]
+        },
+        {
+          "name": "forward staircase",
+          "source": [
+            1614,
+            1618
+          ],
+          "deck_pixel": [
+            1241,
+            178
+          ]
+        }
+      ],
+      "check": [
+        {
+          "name": "forward port edge",
+          "source": [
+            1985,
+            1506
+          ],
+          "deck_pixel": [
+            1551,
+            80
+          ]
+        },
+        {
+          "name": "forward starboard edge",
+          "source": [
+            1985,
+            1730
+          ],
+          "deck_pixel": [
+            1550,
+            268
+          ]
+        },
+        {
+          "name": "aft port step",
+          "source": [
+            640,
+            1501
+          ],
+          "deck_pixel": [
+            408,
+            92
+          ]
+        },
+        {
+          "name": "aft starboard step",
+          "source": [
+            640,
+            1715
+          ],
+          "deck_pixel": [
+            410,
+            279
+          ]
+        }
+      ]
+    },
+    "c": {
+      "fit": [
+        {
+          "name": "aft staircase aft end",
+          "source": [
+            1032,
+            1930
+          ],
+          "deck_pixel": [
+            752,
+            412
+          ]
+        },
+        {
+          "name": "forward staircase aft end",
+          "source": [
+            1610,
+            1934
+          ],
+          "deck_pixel": [
+            1239,
+            412
+          ]
+        }
+      ],
+      "check": [
+        {
+          "name": "engine inner aft port",
+          "source": [
+            1084,
+            1905
+          ],
+          "deck_pixel": [
+            792,
+            394
+          ]
+        },
+        {
+          "name": "engine inner aft starboard",
+          "source": [
+            1083,
+            1955
+          ],
+          "deck_pixel": [
+            792,
+            435
+          ]
+        },
+        {
+          "name": "No. 2 inner aft port",
+          "source": [
+            1475,
+            1908
+          ],
+          "deck_pixel": [
+            1126,
+            393
+          ]
+        },
+        {
+          "name": "No. 2 inner aft starboard",
+          "source": [
+            1475,
+            1958
+          ],
+          "deck_pixel": [
+            1126,
+            435
+          ]
+        },
+        {
+          "name": "No. 2 inner forward port",
+          "source": [
+            1556,
+            1908
+          ],
+          "deck_pixel": [
+            1193,
+            393
+          ]
+        },
+        {
+          "name": "No. 2 inner forward starboard",
+          "source": [
+            1556,
+            1958
+          ],
+          "deck_pixel": [
+            1193,
+            435
+          ]
+        },
+        {
+          "name": "stern outline at centreline",
+          "source": [
+            239,
+            1925
+          ],
+          "deck_pixel": [
+            68,
+            420
+          ]
+        },
+        {
+          "name": "bow outline at centreline",
+          "source": [
+            2412,
+            1941
+          ],
+          "deck_pixel": [
+            1913,
+            410
+          ]
+        }
+      ]
+    }
+  },
+  "figure76": {
+    "controls": [
+      {
+        "name": "aft saloon port corner",
+        "source": [
+          250,
+          1800
+        ],
+        "target": [
+          910,
+          538
+        ]
+      },
+      {
+        "name": "aft saloon starboard corner",
+        "source": [
+          1108,
+          1800
+        ],
+        "target": [
+          910,
+          730
+        ]
+      },
+      {
+        "name": "forward reception port corner",
+        "source": [
+          255,
+          185
+        ],
+        "target": [
+          1260,
+          535
+        ]
+      },
+      {
+        "name": "forward reception starboard corner",
+        "source": [
+          1120,
+          185
+        ],
+        "target": [
+          1260,
+          725
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "name": "casing forward port corner",
+        "source": [
+          590,
+          445
+        ],
+        "target": [
+          1205,
+          610
+        ]
+      },
+      {
+        "name": "casing forward starboard corner",
+        "source": [
+          782,
+          445
+        ],
+        "target": [
+          1205,
+          650
+        ]
+      },
+      {
+        "name": "casing aft port corner",
+        "source": [
+          590,
+          926
+        ],
+        "target": [
+          1102,
+          610
+        ]
+      },
+      {
+        "name": "casing aft starboard corner",
+        "source": [
+          782,
+          926
+        ],
+        "target": [
+          1102,
+          650
+        ]
+      },
+      {
+        "name": "saloon partition port inner end",
+        "source": [
+          545,
+          700
+        ],
+        "target": [
+          1150,
+          601
+        ]
+      },
+      {
+        "name": "saloon partition starboard inner end",
+        "source": [
+          835,
+          700
+        ],
+        "target": [
+          1150,
+          664
+        ]
+      }
+    ],
+    "fit": {
+      "scale": 0.21782473861011417,
+      "rotation": 1.5578681212591439,
+      "translation": [
+        1299.2489512920006,
+        480.3888001664234
+      ]
+    }
+  },
+  "outlines": {
+    "a": [
+      [
+        [
+          384,
+          857
+        ],
+        [
+          440,
+          856
+        ],
+        [
+          440,
+          828
+        ],
+        [
+          464,
+          827
+        ],
+        [
+          464,
+          811
+        ],
+        [
+          478,
+          811
+        ],
+        [
+          478,
+          781
+        ],
+        [
+          1528,
+          778
+        ],
+        [
+          1528,
+          970
+        ],
+        [
+          478,
+          976
+        ],
+        [
+          478,
+          945
+        ],
+        [
+          465,
+          945
+        ],
+        [
+          465,
+          932
+        ],
+        [
+          440,
+          932
+        ],
+        [
+          440,
+          901
+        ],
+        [
+          384,
+          901
+        ]
+      ]
+    ],
+    "b": [
+      [
+        [
+          68,
+          189
+        ],
+        [
+          70,
+          161
+        ],
+        [
+          85,
+          139
+        ],
+        [
+          117,
+          125
+        ],
+        [
+          164,
+          116
+        ],
+        [
+          235,
+          105
+        ],
+        [
+          293,
+          99
+        ],
+        [
+          296,
+          273
+        ],
+        [
+          235,
+          268
+        ],
+        [
+          164,
+          258
+        ],
+        [
+          117,
+          249
+        ],
+        [
+          85,
+          236
+        ],
+        [
+          71,
+          213
+        ]
+      ],
+      [
+        [
+          408,
+          92
+        ],
+        [
+          1551,
+          80
+        ],
+        [
+          1550,
+          268
+        ],
+        [
+          410,
+          279
+        ],
+        [
+          410,
+          245
+        ],
+        [
+          377,
+          218
+        ],
+        [
+          377,
+          159
+        ],
+        [
+          408,
+          132
+        ]
+      ],
+      [
+        [
+          1660,
+          89
+        ],
+        [
+          1715,
+          94
+        ],
+        [
+          1775,
+          105
+        ],
+        [
+          1832,
+          124
+        ],
+        [
+          1884,
+          149
+        ],
+        [
+          1922,
+          174
+        ],
+        [
+          1875,
+          202
+        ],
+        [
+          1818,
+          224
+        ],
+        [
+          1760,
+          239
+        ],
+        [
+          1709,
+          249
+        ],
+        [
+          1660,
+          256
+        ]
+      ]
+    ],
+    "c": [
+      [
+        [
+          68,
+          420
+        ],
+        [
+          70,
+          392
+        ],
+        [
+          90,
+          369
+        ],
+        [
+          125,
+          355
+        ],
+        [
+          184,
+          342
+        ],
+        [
+          290,
+          332
+        ],
+        [
+          420,
+          323
+        ],
+        [
+          600,
+          319
+        ],
+        [
+          1100,
+          316
+        ],
+        [
+          1450,
+          318
+        ],
+        [
+          1580,
+          324
+        ],
+        [
+          1680,
+          331
+        ],
+        [
+          1780,
+          350
+        ],
+        [
+          1860,
+          379
+        ],
+        [
+          1913,
+          410
+        ],
+        [
+          1860,
+          444
+        ],
+        [
+          1780,
+          473
+        ],
+        [
+          1680,
+          488
+        ],
+        [
+          1550,
+          503
+        ],
+        [
+          1400,
+          510
+        ],
+        [
+          600,
+          513
+        ],
+        [
+          420,
+          514
+        ],
+        [
+          290,
+          505
+        ],
+        [
+          184,
+          492
+        ],
+        [
+          125,
+          480
+        ],
+        [
+          90,
+          462
+        ],
+        [
+          71,
+          441
+        ]
+      ]
+    ],
+    "d": [
+      [
+        [
+          82,
+          640
+        ],
+        [
+          86,
+          615
+        ],
+        [
+          108,
+          594
+        ],
+        [
+          145,
+          578
+        ],
+        [
+          206,
+          566
+        ],
+        [
+          310,
+          552
+        ],
+        [
+          470,
+          544
+        ],
+        [
+          750,
+          538
+        ],
+        [
+          1200,
+          533
+        ],
+        [
+          1480,
+          535
+        ],
+        [
+          1630,
+          546
+        ],
+        [
+          1760,
+          574
+        ],
+        [
+          1850,
+          599
+        ],
+        [
+          1907,
+          625
+        ],
+        [
+          1850,
+          654
+        ],
+        [
+          1760,
+          684
+        ],
+        [
+          1630,
+          705
+        ],
+        [
+          1480,
+          719
+        ],
+        [
+          1200,
+          728
+        ],
+        [
+          750,
+          733
+        ],
+        [
+          470,
+          737
+        ],
+        [
+          310,
+          734
+        ],
+        [
+          206,
+          723
+        ],
+        [
+          145,
+          708
+        ],
+        [
+          108,
+          691
+        ],
+        [
+          86,
+          669
+        ]
+      ]
+    ]
+  },
+  "legacy_survey_sheets": {
+    "III": {
+      "sourceId": "SB1911",
+      "plate": "III",
+      "pdfPage": 317,
+      "width": 1983,
+      "height": 1008,
+      "metresPerPixel": 0.14622826086956522
+    },
+    "IV": {
+      "sourceId": "SB1911",
+      "plate": "IV",
+      "pdfPage": 319,
+      "width": 2001,
+      "height": 1008,
+      "metresPerPixel": 0.1442148337595908
+    },
+    "V": {
+      "sourceId": "SB1911",
+      "plate": "V",
+      "pdfPage": 321,
+      "width": 1968,
+      "height": 1008,
+      "metresPerPixel": 0.1442148337595908
+    },
+    "VII": {
+      "sourceId": "SB1911",
+      "plate": "VII",
+      "pdfPage": 325,
+      "width": 1409,
+      "height": 1008,
+      "metresPerPixel": 0.033338723132790266
+    }
+  },
+  "legacy_survey_rows": [
+    {
+      "id": "a",
+      "sheet": "III",
+      "origin": [
+        1012,
+        876
+      ],
+      "forward": [
+        1140,
+        -4
+      ],
+      "elevationPixel": 153
+    },
+    {
+      "id": "b",
+      "sheet": "IV",
+      "origin": [
+        990.5,
+        179
+      ],
+      "forward": [
+        1850,
+        -15
+      ],
+      "elevationPixel": 241
+    },
+    {
+      "id": "c",
+      "sheet": "IV",
+      "origin": [
+        990.5,
+        415
+      ],
+      "forward": [
+        1845,
+        -10
+      ],
+      "elevationPixel": 328
+    },
+    {
+      "id": "d",
+      "sheet": "IV",
+      "origin": [
+        990.5,
+        632
+      ],
+      "forward": [
+        1825,
+        -16
+      ],
+      "elevationPixel": 432
+    }
+  ],
+  "reference": {
+    "loa": 269.06,
+    "beam": 28.194,
+    "dining_1912": 34.1376,
+    "dining_1911": 34.7472,
+    "reception_stairs_1912": 25.2984
+  },
+  "room_spans": {
+    "dining": [
+      [
+        910,
+        630
+      ],
+      [
+        1150,
+        630
+      ]
+    ],
+    "reception_stairs_proxy": [
+      [
+        1150,
+        630
+      ],
+      [
+        1320,
+        630
+      ]
+    ]
+  },
+  "nominal_elevations": {
+    "a": 26.47094616743547,
+    "b": 23.537138531749928,
+    "c": 20.636669619197175,
+    "d": 17.436269619197176
+  },
+  "original_stair_routes": {
+    "ab": {
+      "upper": "a",
+      "lower": "b",
+      "top": {
+        "deck": "a",
+        "id": "stairhead",
+        "name": "Grand Staircase \u00b7 A landing",
+        "position": [
+          0.11441649629416002,
+          32.608701443835606
+        ],
+        "yaw": 0.0035087575305385818
+      },
+      "bottom": {
+        "deck": "b",
+        "id": "stairfoot",
+        "name": "Grand Staircase \u00b7 B landing",
+        "position": [
+          1.8978100674257257,
+          32.59048243697021
+        ],
+        "yaw": 0.0035087575305385813
+      },
+      "points": [
+        [
+          0.11441649629416002,
+          26.47094616743547,
+          32.608701443835606
+        ],
+        [
+          0.11441649629416002,
+          25.0040423495927,
+          36.30870144383561
+        ],
+        [
+          1.8978100674257257,
+          25.0040423495927,
+          36.30870144383561
+        ],
+        [
+          1.8978100674257257,
+          23.537138531749928,
+          32.59048243697021
+        ]
+      ]
+    },
+    "bc-port": {
+      "upper": "b",
+      "lower": "c",
+      "top": {
+        "deck": "b",
+        "id": "stairfoot-port",
+        "name": "Grand Staircase \u00b7 B port landing",
+        "position": [
+          -1.6690610140535558,
+          32.602997774098206
+        ],
+        "yaw": 0.0035087575305385813
+      },
+      "bottom": {
+        "deck": "c",
+        "id": "stairfoot-c",
+        "name": "Grand Staircase \u00b7 C landing",
+        "position": [
+          -0.041424389997883754,
+          32.56005487488612
+        ],
+        "yaw": 0.003308593231689443
+      },
+      "points": [
+        [
+          -1.6690610140535558,
+          23.537138531749928,
+          32.602997774098206
+        ],
+        [
+          -1.6690610140535558,
+          22.08690407547355,
+          36.80870144383561
+        ],
+        [
+          0.11441649629416002,
+          22.08690407547355,
+          36.80870144383561
+        ],
+        [
+          -0.041424389997883754,
+          20.636669619197175,
+          32.56005487488612
+        ]
+      ]
+    },
+    "bc-starboard": {
+      "upper": "b",
+      "lower": "c",
+      "top": {
+        "deck": "b",
+        "id": "stairfoot",
+        "name": "Grand Staircase \u00b7 B landing",
+        "position": [
+          1.8978100674257257,
+          32.59048243697021
+        ],
+        "yaw": 0.0035087575305385813
+      },
+      "bottom": {
+        "deck": "c",
+        "id": "stairfoot-c",
+        "name": "Grand Staircase \u00b7 C landing",
+        "position": [
+          -0.041424389997883754,
+          32.56005487488612
+        ],
+        "yaw": 0.003308593231689443
+      },
+      "points": [
+        [
+          1.8978100674257257,
+          23.537138531749928,
+          32.59048243697021
+        ],
+        [
+          1.8978100674257257,
+          22.08690407547355,
+          36.80870144383561
+        ],
+        [
+          0.11441649629416002,
+          22.08690407547355,
+          36.80870144383561
+        ],
+        [
+          -0.041424389997883754,
+          20.636669619197175,
+          32.56005487488612
+        ]
+      ]
+    },
+    "cd": {
+      "upper": "c",
+      "lower": "d",
+      "top": {
+        "deck": "c",
+        "id": "stairfoot-c",
+        "name": "Grand Staircase \u00b7 C landing",
+        "position": [
+          -0.041424389997883754,
+          32.56005487488612
+        ],
+        "yaw": 0.003308593231689443
+      },
+      "bottom": {
+        "deck": "d",
+        "id": "stairfoot-d",
+        "name": "Grand Staircase \u00b7 D landing",
+        "position": [
+          1.9475410165614992,
+          32.74487212940327
+        ],
+        "yaw": 0.005186807344760045
+      },
+      "points": [
+        [
+          -0.041424389997883754,
+          20.636669619197175,
+          32.56005487488612
+        ],
+        [
+          -0.041424389997883754,
+          19.036469619197177,
+          37.11005487488612
+        ],
+        [
+          1.9475410165614992,
+          19.036469619197177,
+          37.11005487488612
+        ],
+        [
+          1.9475410165614992,
+          17.436269619197176,
+          32.74487212940327
+        ]
+      ]
+    }
+  },
+  "variant_counts": {
+    "1911": {
+      "a": {
+        "walls": 195,
+        "obstacles": 14,
+        "stations": 12
+      },
+      "b": {
+        "walls": 52,
+        "obstacles": 35,
+        "stations": 11
+      },
+      "c": {
+        "walls": 33,
+        "obstacles": 43,
+        "stations": 16
+      },
+      "d": {
+        "walls": 22,
+        "obstacles": 150,
+        "stations": 8
+      }
+    },
+    "1912-study": {
+      "a": {
+        "walls": 195,
+        "obstacles": 14,
+        "stations": 12
+      },
+      "b": {
+        "walls": 52,
+        "obstacles": 41,
+        "stations": 8
+      },
+      "c": {
+        "walls": 33,
+        "obstacles": 43,
+        "stations": 16
+      },
+      "d": {
+        "walls": 22,
+        "obstacles": 150,
+        "stations": 8
+      }
+    }
+  },
+  "nara_metadata": {
+    "catalogue": "NARA 5722336, court record; catalogue 1912, scan c.1910; exact revision unclear, not as-fitted survey.",
+    "sha256": "835da376c58c7232b58d9bff1f7aa854ef7e42fc017b003ce2c4c6bd30d27775",
+    "original_size": [
+      13249,
+      11481
+    ],
+    "reading_size": [
+      2650,
+      2296
+    ],
+    "resize": "Pillow Lanczos; factual coordinates only. Reference-only scan, no scan redistributed.",
+    "profile_hull_horizontal_extrema": [
+      237,
+      2426
+    ],
+    "c_centreline_extrema": [
+      [
+        239,
+        1925
+      ],
+      [
+        2412,
+        1941
+      ]
+    ],
+    "profile_note": "Approximate profile hull extremities, excluding flagstaffs; does not constrain any model. Scan distortion, sheer and drawing revision remain."
+  }
+}

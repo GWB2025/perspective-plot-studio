@@ -1,0 +1,190 @@
+{
+  "variants": {
+    "1911": {
+      "a": {
+        "wallCount": 195,
+        "obstacleCount": 14,
+        "stationCount": 12,
+        "doors": 61,
+        "baseY": 26.47094616743547,
+        "stationFailures": [],
+        "wallOutside": [],
+        "obstacleOutside": []
+      },
+      "b": {
+        "wallCount": 52,
+        "obstacleCount": 35,
+        "stationCount": 11,
+        "doors": 19,
+        "baseY": 23.537138531749928,
+        "stationFailures": [],
+        "wallOutside": [],
+        "obstacleOutside": []
+      },
+      "c": {
+        "wallCount": 33,
+        "obstacleCount": 43,
+        "stationCount": 16,
+        "doors": 14,
+        "baseY": 20.636669619197175,
+        "stationFailures": [],
+        "wallOutside": [],
+        "obstacleOutside": []
+      },
+      "d": {
+        "wallCount": 22,
+        "obstacleCount": 150,
+        "stationCount": 8,
+        "doors": 9,
+        "baseY": 17.436269619197176,
+        "stationFailures": [],
+        "wallOutside": [],
+        "obstacleOutside": []
+      }
+    },
+    "1912-study": {
+      "a": {
+        "wallCount": 195,
+        "obstacleCount": 14,
+        "stationCount": 12,
+        "doors": 61,
+        "baseY": 26.47094616743547,
+        "stationFailures": [],
+        "wallOutside": [],
+        "obstacleOutside": []
+      },
+      "b": {
+        "wallCount": 52,
+        "obstacleCount": 41,
+        "stationCount": 8,
+        "doors": 19,
+        "baseY": 23.537138531749928,
+        "stationFailures": [],
+        "wallOutside": [],
+        "obstacleOutside": []
+      },
+      "c": {
+        "wallCount": 33,
+        "obstacleCount": 43,
+        "stationCount": 16,
+        "doors": 14,
+        "baseY": 20.636669619197175,
+        "stationFailures": [],
+        "wallOutside": [],
+        "obstacleOutside": []
+      },
+      "d": {
+        "wallCount": 22,
+        "obstacleCount": 150,
+        "stationCount": 8,
+        "doors": 9,
+        "baseY": 17.436269619197176,
+        "stationFailures": [],
+        "wallOutside": [],
+        "obstacleOutside": []
+      }
+    }
+  },
+  "stairs": {
+    "ab": {
+      "upper": "a",
+      "lower": "b",
+      "oldTop": [
+        0.11441649629416002,
+        32.608701443835606
+      ],
+      "oldBottom": [
+        1.8978100674257257,
+        32.59048243697021
+      ],
+      "top": [
+        0.11441649629418293,
+        32.60870144383563
+      ],
+      "bottom": [
+        1.8054381565747555,
+        32.22371117127611
+      ],
+      "topShift": 3.129463305810391e-14,
+      "bottomShift": 0.3782244456048753,
+      "oldPlanSeparation": 1.7834866306660555,
+      "newPlanSeparation": 1.73429287189434,
+      "integration": "Rebuild interpreted connector after review; no existing walk-line changed."
+    },
+    "bc-port": {
+      "upper": "b",
+      "lower": "c",
+      "oldTop": [
+        -1.6690610140535558,
+        32.602997774098206
+      ],
+      "oldBottom": [
+        -0.041424389997883754,
+        32.56005487488612
+      ],
+      "top": [
+        -1.7252720632498502,
+        32.24791313481998
+      ],
+      "bottom": [
+        -0.10400463371322388,
+        32.67815934566525
+      ],
+      "topShift": 0.3595063046778112,
+      "bottomShift": 0.13365984034664177,
+      "oldPlanSeparation": 1.6282030194542954,
+      "newPlanSeparation": 1.6773848336094526,
+      "integration": "Rebuild interpreted connector after review; no existing walk-line changed."
+    },
+    "bc-starboard": {
+      "upper": "b",
+      "lower": "c",
+      "oldTop": [
+        1.8978100674257257,
+        32.59048243697021
+      ],
+      "oldBottom": [
+        -0.041424389997883754,
+        32.56005487488612
+      ],
+      "top": [
+        1.8054381565747555,
+        32.22371117127611
+      ],
+      "bottom": [
+        -0.10400463371322388,
+        32.67815934566525
+      ],
+      "topShift": 0.3782244456048753,
+      "bottomShift": 0.13365984034664177,
+      "oldPlanSeparation": 1.9394731545946755,
+      "newPlanSeparation": 1.9627773466668013,
+      "integration": "Rebuild interpreted connector after review; no existing walk-line changed."
+    },
+    "cd": {
+      "upper": "c",
+      "lower": "d",
+      "oldTop": [
+        -0.041424389997883754,
+        32.56005487488612
+      ],
+      "oldBottom": [
+        1.9475410165614992,
+        32.74487212940327
+      ],
+      "top": [
+        -0.10400463371322388,
+        32.67815934566525
+      ],
+      "bottom": [
+        1.6260848674516382,
+        32.88697985641903
+      ],
+      "topShift": 0.13365984034664177,
+      "bottomShift": 0.35146644488219314,
+      "oldPlanSeparation": 1.997533680831737,
+      "newPlanSeparation": 1.7426461739987125,
+      "integration": "Rebuild interpreted connector after review; no existing walk-line changed."
+    }
+  }
+}
